@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Courses | NIC Admin</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=1784379713671">
     <link rel="icon" type="image/jpeg" href="tess.jpeg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -30,6 +30,7 @@
         .upload-area { border: 2px dashed rgba(255,255,255,0.1); padding: 2rem; border-radius: 12px; text-align: center; cursor: pointer; transition: var(--transition); margin-bottom: 1.5rem; }
         .upload-area:hover { border-color: var(--secondary); background: rgba(193, 154, 107, 0.05); }
         .upload-preview { width: 100%; height: 180px; border-radius: 8px; object-fit: cover; margin-top: 1rem; display: none; }
+        body.admin-light .stat-card span { color: #666 !important; }
     </style>
 
     <!-- Google tag (gtag.js) -->
@@ -41,12 +42,22 @@
 
       gtag('config', 'G-D296Z1MSEE');
     </script>
+
+    <style id="brute-force-light-mode">
+        html body.admin-body.admin-light .text-muted,
+        html body.admin-body.admin-light .stat-card span,
+        html body.admin-body.admin-light .logo-text {
+            color: #555555 !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+    </style>
 </head>
 <body class="admin-body">
     <div class="admin-sidebar">
         <div class="admin-logo" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 4rem;">
             <img src="tess.jpeg" alt="Logo" style="height: 40px; border-radius: 6px;">
-            <span style="font-weight: 800; letter-spacing: 1px;">NIC ADMIN</span>
+            <span class="logo-text" style="font-weight: 800; letter-spacing: 1px;">NIC ADMIN</span>
         </div>
         <nav class="admin-nav">
             <a href="admin-dashboard.html" class="admin-nav-link">
@@ -70,6 +81,8 @@
             <a href="admin-guide.html" class="admin-nav-link" style="background: rgba(193, 154, 107, 0.05); border: 1px solid rgba(193, 154, 107, 0.2);">
                 <i class="fas fa-book" style="color: var(--secondary);"></i> <span style="color: var(--secondary);">Admin Guide</span>
             </a>
+            
+            
             <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05);">
                 <p style="font-size: 0.6rem; color: #555; text-transform: uppercase; margin-bottom: 1rem; letter-spacing: 1px;">Website Shortcuts</p>
                 <a href="index.html" class="admin-nav-link" style="font-size: 0.8rem; opacity: 0.7;">
@@ -79,37 +92,42 @@
                      <i class="fas fa-graduation-cap"></i> View Courses
                 </a>
             </div>
+        
         </nav>
+
     </div>
 
     <main class="admin-main">
+        <button id="admin-theme-toggle" class="btn-small" style="float: right; margin-bottom: 1rem; z-index: 50; position: relative;">
+            <i class="fas fa-sun"></i> Light Mode
+        </button>
         <h1 style="margin-bottom: 3rem;">Course Management</h1>
 
         <div class="manager-grid">
             <div class="manager-card">
                 <h3 id="form-title">Add Course Program</h3>
                 <form id="course-form">
-                    <label style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Course Title</label>
+                    <label class="text-muted" style="font-size: 0.7rem;  text-transform: uppercase;">Course Title</label>
                     <input type="text" id="course-title" placeholder="e.g. Barista Foundations" required>
                     
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                         <div>
-                            <label style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Duration</label>
+                            <label class="text-muted" style="font-size: 0.7rem;  text-transform: uppercase;">Duration</label>
                             <input type="text" id="course-duration" placeholder="e.g. 5 Days" required>
                         </div>
                         <div>
-                            <label style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Skill Level</label>
+                            <label class="text-muted" style="font-size: 0.7rem;  text-transform: uppercase;">Skill Level</label>
                             <input type="text" id="course-level" placeholder="e.g. SCA Standard" required>
                         </div>
                     </div>
 
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                         <div>
-                            <label style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Price (KES)</label>
+                            <label class="text-muted" style="font-size: 0.7rem;  text-transform: uppercase;">Price (KES)</label>
                             <input type="text" id="course-price" placeholder="e.g. 25,000" required>
                         </div>
                         <div>
-                            <label style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Icon representation</label>
+                            <label class="text-muted" style="font-size: 0.7rem;  text-transform: uppercase;">Icon representation</label>
                             <select id="course-icon-class">
                                 <option value="fas fa-mug-hot">Coffee Mug (Standard)</option>
                                 <option value="fas fa-wind">Wind/Aroma (Sensory)</option>
@@ -121,15 +139,15 @@
                         </div>
                     </div>
                     
-                    <label style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Cover Photo (Optional)</label>
+                    <label class="text-muted" style="font-size: 0.7rem;  text-transform: uppercase;">Cover Photo (Optional)</label>
                     <div class="upload-area" id="drop-zone">
                         <i class="fas fa-camera" style="font-size: 2rem; color: var(--secondary); margin-bottom: 1rem;"></i>
-                        <p style="font-size: 0.85rem; color: var(--text-muted);">Drop Cover Photo Here</p>
+                        <p class="text-muted" style="font-size: 0.85rem;">Drop Cover Photo Here</p>
                         <input type="file" id="file-input" accept="image/*" style="display: none;">
                         <img id="preview-img" class="upload-preview">
                     </div>
 
-                    <label style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Short Description</label>
+                    <label class="text-muted" style="font-size: 0.7rem;  text-transform: uppercase;">Short Description</label>
                     <textarea id="course-description" placeholder="Perfect for beginners. Learn machine maintenance, espresso basics, and milk steaming..." rows="4" required></textarea>
                     
                     <div style="display: flex; gap: 1rem;">
@@ -213,7 +231,7 @@
                         </div>
                     `;
                 });
-                coursesList.innerHTML = html || '<p style="color: var(--text-muted); font-size: 0.85rem;">No dynamic courses published yet. Showing default standard courses on public site.</p>';
+                coursesList.innerHTML = html || '<p class="text-muted" style="font-size: 0.85rem;">No dynamic courses published yet. Showing default standard courses on public site.</p>';
             } catch (err) { console.error(err); }
         }
 
@@ -352,7 +370,7 @@
                 mobileHeader.innerHTML = `
                     <div style="display: flex; align-items: center; gap: 0.8rem;">
                         <img src="tess.jpeg" style="height: 32px; border-radius: 4px; object-fit: cover;">
-                        <span style="font-weight: 800; letter-spacing: 1px; font-size: 0.9rem; color: #fff;">NIC ADMIN</span>
+                        <span class="logo-text" style="font-weight: 800; letter-spacing: 1px; font-size: 0.9rem;">NIC ADMIN</span>
                     </div>
                     <button id="admin-hamburger" style="background: none; border: none; color: #fff; font-size: 1.3rem; cursor: pointer; padding: 0.5rem;">
                         <i class="fas fa-bars"></i>
@@ -387,5 +405,104 @@
             }
         });
     </script>
+
+    <!-- Admin Light Mode -->
+    <style>
+        body.admin-light { background: #f4f6f8 !important; color: #333 !important; }
+        body.admin-light .admin-sidebar { background: #ffffff !important; border-right: 1px solid #e1e4e8 !important; }
+        body.admin-light .admin-nav-link { color: #555 !important; }
+        body.admin-light .admin-nav-link:hover, body.admin-light .admin-nav-link.active { background: rgba(193, 154, 107, 0.1) !important; color: #c29a5b !important; }
+        body.admin-light .stat-card { background: #fff !important; border: 1px solid #e1e4e8 !important; box-shadow: 0 4px 15px rgba(0,0,0,0.02) !important; }
+        body.admin-light .data-table th { color: #666 !important; border-bottom: 1px solid #e1e4e8 !important; }
+        body.admin-light .data-table td { border-bottom: 1px solid #e1e4e8 !important; color: #333 !important; }
+        body.admin-light .admin-logo span { color: #333 !important; }
+        body.admin-light h1, body.admin-light h2, body.admin-light h3, body.admin-light h4 { color: #111 !important; }
+        body.admin-light p, body.admin-light div, body.admin-light span, body.admin-light label { color: #333 !important; }
+        body.admin-light input, body.admin-light textarea, body.admin-light select { background: #fff !important; border: 1px solid #ccc !important; color: #333 !important; }
+        body.admin-light .modal-content { background: #fff !important; color: #333 !important; border: 1px solid #eee !important; }
+        body.admin-light .admin-mobile-header { background: #fff !important; border-bottom: 1px solid #e1e4e8 !important; }
+        body.admin-light .admin-mobile-header span, body.admin-light #admin-hamburger { color: #333 !important; }
+        body.admin-light .dashboard-grid { color: #333 !important; }
+    </style>
+    <script>
+
+        
+        
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeBtn = document.getElementById('admin-theme-toggle');
+            if(themeBtn) {
+                if (localStorage.getItem('admin_theme') === 'light') {
+                    document.body.classList.add('admin-light');
+                    themeBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                }
+                themeBtn.addEventListener('click', () => {
+                    document.body.classList.toggle('admin-light');
+                    if (document.body.classList.contains('admin-light')) {
+                        localStorage.setItem('admin_theme', 'light');
+                        themeBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                    } else {
+                        localStorage.setItem('admin_theme', 'dark');
+                        themeBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                    }
+                });
+            }
+        });
+    
+    </script>
+<script>
+
+        function applyTextColors(isLight) {
+            const textEls = document.querySelectorAll('.text-muted, .logo-text, .admin-logo span');
+            textEls.forEach(el => {
+                if (isLight) {
+                    el.style.setProperty('color', '#000000', 'important');
+                    el.style.setProperty('opacity', '1', 'important');
+                    el.style.setProperty('visibility', 'visible', 'important');
+                } else {
+                    el.style.setProperty('color', 'rgba(255,255,255,0.7)', 'important');
+                }
+            });
+            // Also force the logo text to be fully white in dark mode
+            const logos = document.querySelectorAll('.logo-text');
+            logos.forEach(el => {
+                if(!isLight) el.style.setProperty('color', '#ffffff', 'important');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeBtn = document.getElementById('admin-theme-toggle');
+            if(themeBtn) {
+                const isLight = localStorage.getItem('admin_theme') === 'light';
+                if (isLight) {
+                    document.body.classList.add('admin-light');
+                    themeBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                    applyTextColors(true);
+                } else {
+                    applyTextColors(false);
+                }
+
+                // Remove existing listeners if we can by replacing the button clone
+                const newBtn = themeBtn.cloneNode(true);
+                themeBtn.parentNode.replaceChild(newBtn, themeBtn);
+                
+                newBtn.addEventListener('click', () => {
+                    document.body.classList.toggle('admin-light');
+                    const lightNow = document.body.classList.contains('admin-light');
+                    if (lightNow) {
+                        localStorage.setItem('admin_theme', 'light');
+                        newBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                        applyTextColors(true);
+                    } else {
+                        localStorage.setItem('admin_theme', 'dark');
+                        newBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                        applyTextColors(false);
+                    }
+                });
+            }
+        });
+    
+    </script>
 </body>
+
 </html>

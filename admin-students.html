@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Students | NIC Admin</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=1784379713671">
     <link rel="icon" type="image/jpeg" href="tess.jpeg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -18,6 +18,68 @@
         .data-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
         .data-table th { text-align: left; padding: 1.5rem; color: rgba(255,255,255,0.4); font-size: 0.8rem; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.05); }
         .data-table td { padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); color: #fff; }
+    
+        /* Premium Buttons */
+        .btn-small {
+            background: linear-gradient(135deg, var(--secondary) 0%, #b8860b 100%);
+            color: #111 !important;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(220, 168, 66, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-small:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(220, 168, 66, 0.35);
+        }
+        
+        .action-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+            margin-right: 8px;
+        }
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+        .action-edit {
+            color: var(--secondary);
+        }
+        .action-edit:hover {
+            background: rgba(193, 154, 107, 0.1);
+            border-color: rgba(193, 154, 107, 0.3);
+        }
+        .action-delete {
+            color: #E76F51;
+        }
+        .action-delete:hover {
+            background: rgba(231, 111, 81, 0.1);
+            border-color: rgba(231, 111, 81, 0.3);
+        }
+        
+        /* Light Mode Action Buttons Override */
+        body.admin-light .action-btn {
+            background: #fff;
+            border: 1px solid #e1e4e8;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        body.admin-light .action-edit:hover { background: rgba(193, 154, 107, 0.1); }
+        body.admin-light .action-delete:hover { background: rgba(231, 111, 81, 0.1); }
+
+        body.admin-light .stat-card span { color: #666 !important; }
     </style>
 
     <!-- Google tag (gtag.js) -->
@@ -29,12 +91,22 @@
 
       gtag('config', 'G-D296Z1MSEE');
     </script>
+
+    <style id="brute-force-light-mode">
+        html body.admin-body.admin-light .text-muted,
+        html body.admin-body.admin-light .stat-card span,
+        html body.admin-body.admin-light .logo-text {
+            color: #555555 !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+    </style>
 </head>
 <body class="admin-body">
     <div class="admin-sidebar">
         <div class="admin-logo" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 4rem;">
             <img src="tess.jpeg" alt="Logo" style="height: 40px; border-radius: 6px;">
-            <span style="font-weight: 800; letter-spacing: 1px;">NIC ADMIN</span>
+            <span class="logo-text" style="font-weight: 800; letter-spacing: 1px;">NIC ADMIN</span>
         </div>
         <nav class="admin-nav">
             <a href="admin-dashboard.html" class="admin-nav-link"><i class="fas fa-chart-line"></i> Overview</a>
@@ -49,12 +121,39 @@
             <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05);">
                 <a href="index.html" class="admin-nav-link" style="font-size: 0.8rem; opacity: 0.7;"><i class="fas fa-home"></i> Go to Home</a>
             </div>
+        
         </nav>
+
     </div>
 
     <main class="admin-main">
-        <h1 style="margin-bottom: 1rem;">Student Records</h1>
-        <p style="color: rgba(255,255,255,0.6); margin-bottom: 3rem;">View and manage current academy enrollments.</p>
+        <button id="admin-theme-toggle" class="btn-small" style="float: right; margin-bottom: 1rem; z-index: 50; position: relative;">
+            <i class="fas fa-sun"></i> Light Mode
+        </button>
+        
+        <div class="admin-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+            <div>
+                <h1 style="margin-bottom: 0.5rem;">Student Records</h1>
+                <p class="text-muted" style=" margin: 0;">View and manage current academy enrollments.</p>
+            </div>
+            <button class="btn-small" onclick="openStudentModal()"><i class="fas fa-user-plus"></i> Add Student</button>
+        </div>
+
+        
+        <div class="stat-card-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 3rem;">
+            <div class="stat-card" style="padding: 2.5rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 20px;">
+                <span class="text-muted" style="font-size: 0.8rem;">TOTAL ENROLLMENTS</span>
+                <h2 id="metric-total" style="font-size: 2rem; margin-top: 0.5rem;">0</h2>
+            </div>
+            <div class="stat-card" style="padding: 2.5rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 20px;">
+                <span class="text-muted" style="font-size: 0.8rem;">ACTIVE STUDENTS</span>
+                <h2 id="metric-active" style="font-size: 2rem; margin-top: 0.5rem; color: #4CAF50;">0</h2>
+            </div>
+            <div class="stat-card" style="padding: 2.5rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 20px;">
+                <span class="text-muted" style="font-size: 0.8rem;">GRADUATES</span>
+                <h2 id="metric-graduates" style="font-size: 2rem; margin-top: 0.5rem; color: var(--secondary);">0</h2>
+            </div>
+        </div>
 
         <div class="stat-card" style="padding: 2.5rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 20px;">
             <h3 style="margin-bottom: 1rem;">Recent Enrollments</h3>
@@ -64,39 +163,208 @@
                         <th>Student Name</th>
                         <th>Course</th>
                         <th>Enrollment Date</th>
-                        <th>Status</th>
+                        <th>Status</th><th>Actions</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <div style="display: flex; align-items: center; gap: 1rem;">
-                                <div style="width: 32px; height: 32px; background: var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #000;">M</div>
-                                Mike Otieno
-                            </div>
-                        </td>
-                        <td>Barista Foundations</td>
-                        <td>May 12, 2026</td>
-                        <td><span style="color: #4CAF50;">Active</span></td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div style="display: flex; align-items: center; gap: 1rem;">
-                                <div style="width: 32px; height: 32px; background: var(--crema); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #000;">L</div>
-                                Linda Wambui
-                            </div>
-                        </td>
-                        <td>Latte Art Masterclass</td>
-                        <td>May 10, 2026</td>
-                        <td><span style="color: #4CAF50;">Active</span></td>
-                    </tr>
-                </tbody>
+                <tbody id="students-tbody"><tr><td colspan="5" style="text-align:center;">Loading students...</td></tr></tbody>
             </table>
         </div>
     </main>
 
+    <!-- Student Modal -->
+    <div id="student-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; align-items:center; justify-content:center;">
+        <div class="modal-content" style="background:#110d0a; border: 1px solid rgba(255,255,255,0.1); padding: 3rem; border-radius: 12px; width: 90%; max-width: 500px; position:relative;">
+            <i class="fas fa-times" onclick="closeStudentModal()" style="position:absolute; top: 1.5rem; right: 1.5rem; font-size: 1.5rem; cursor: pointer; color: rgba(255,255,255,0.5);"></i>
+            <h2 id="modal-title" style="margin-bottom: 2rem;">Add New Student</h2>
+            <form id="student-form">
+                <input type="hidden" id="student-id">
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display:block; margin-bottom: 0.5rem; font-size: 0.9rem; color: rgba(255,255,255,0.7);">Full Name</label>
+                    <input type="text" id="student-name" required style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff;">
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display:block; margin-bottom: 0.5rem; font-size: 0.9rem; color: rgba(255,255,255,0.7);">Email Address</label>
+                    <input type="email" id="student-email" style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff;">
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display:block; margin-bottom: 0.5rem; font-size: 0.9rem; color: rgba(255,255,255,0.7);">Course Enrolled</label>
+                    <select id="student-course" required style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff;">
+                        <option value="Barista Foundations" style="color: #000;">Barista Foundations</option>
+                        <option value="Latte Art Masterclass" style="color: #000;">Latte Art Masterclass</option>
+                        <option value="Advanced Brewing" style="color: #000;">Advanced Brewing</option>
+                        <option value="Sensory & Cupping" style="color: #000;">Sensory & Cupping</option>
+                        <option value="Coffee Roasting 101" style="color: #000;">Coffee Roasting 101</option>
+                        <option value="Coffee Business Management" style="color: #000;">Coffee Business Management</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <label style="display:block; margin-bottom: 0.5rem; font-size: 0.9rem; color: rgba(255,255,255,0.7);">Status</label>
+                    <select id="student-status" required style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff;">
+                        <option value="Active" style="color: #000;">Active</option>
+                        <option value="Completed" style="color: #000;">Completed</option>
+                        <option value="Dropped" style="color: #000;">Dropped</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-small" style="width: 100%; justify-content: center; padding: 1rem; font-size: 1rem;">Save Student</button>
+            </form>
+        </div>
+    </div>
+
+
     <script>
         if (localStorage.getItem('nic_admin_auth') !== 'true') { window.location.href = 'admin-login.html'; }
+
+        
+        // === STUDENT CRUD LOGIC ===
+        let currentStudents = [];
+
+        function openStudentModal(id = null) {
+            document.getElementById('student-modal').style.display = 'flex';
+            if (id) {
+                document.getElementById('modal-title').innerText = 'Edit Student';
+                const s = currentStudents.find(x => x.id === id);
+                if(s) {
+                    document.getElementById('student-id').value = s.id;
+                    document.getElementById('student-name').value = s.headline || '';
+                    
+                    let data = {};
+                    try { data = JSON.parse(s.story_body); } catch(e){}
+                    
+                    document.getElementById('student-email').value = data.email || '';
+                    document.getElementById('student-course').value = data.course || 'Barista Foundations';
+                    document.getElementById('student-status').value = data.status || 'Active';
+                }
+            } else {
+                document.getElementById('modal-title').innerText = 'Add New Student';
+                document.getElementById('student-form').reset();
+                document.getElementById('student-id').value = '';
+            }
+        }
+
+        function closeStudentModal() {
+            document.getElementById('student-modal').style.display = 'none';
+        }
+
+        async function fetchStudents() {
+            try {
+                const { data, error } = await nic_supabase
+                    .from('academy_journal')
+                    .select('*')
+                    .eq('hub_tag', '[STUDENT]')
+                    .order('publish_date', { ascending: false });
+                
+                if (error) throw error;
+                currentStudents = data;
+                renderStudents();
+            } catch(e) {
+                console.error("Error fetching students:", e);
+                document.getElementById('students-tbody').innerHTML = '<tr><td colspan="5" style="color:red;text-align:center;">Failed to load data.</td></tr>';
+            }
+        }
+
+        function renderStudents() {
+            const tbody = document.getElementById('students-tbody');
+            tbody.innerHTML = '';
+            
+            let active = 0;
+            let grads = 0;
+
+            if(currentStudents.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 2rem;">No students enrolled yet.</td></tr>';
+            }
+
+            currentStudents.forEach(s => {
+                let data = {};
+                try { data = JSON.parse(s.story_body); } catch(e){}
+                
+                if(data.status === 'Active') active++;
+                if(data.status === 'Completed') grads++;
+
+                const initial = (s.headline && s.headline.length > 0) ? s.headline[0].toUpperCase() : '?';
+                const date = new Date(s.publish_date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+                
+                let statusColor = '#4CAF50';
+                if(data.status === 'Completed') statusColor = 'var(--secondary)';
+                if(data.status === 'Dropped') statusColor = '#E76F51';
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 32px; height: 32px; background: rgba(193, 154, 107, 0.2); border: 1px solid var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--secondary);">${initial}</div>
+                            <div>
+                                <div style="font-weight: 600;">${s.headline}</div>
+                                <div style="font-size: 0.7rem; color: rgba(255,255,255,0.5);">${data.email || 'No email'}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${data.course || 'Unknown'}</td>
+                    <td>${date}</td>
+                    <td><span class="status-badge status-${(data.status || 'Active').toLowerCase()}">${data.status || 'Active'}</span></td>
+                    <td>
+                        <button onclick="openStudentModal('${s.id}')" style="background:none;border:none;color:var(--secondary);cursor:pointer;margin-right:10px;"><i class="fas fa-edit"></i></button>
+                        <button onclick="deleteStudent('${s.id}')" style="background:none;border:none;color:#E76F51;cursor:pointer;"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            document.getElementById('metric-total').innerText = currentStudents.length;
+            document.getElementById('metric-active').innerText = active;
+            document.getElementById('metric-graduates').innerText = grads;
+        }
+
+        document.getElementById('student-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('student-id').value;
+            const name = document.getElementById('student-name').value;
+            const email = document.getElementById('student-email').value;
+            const course = document.getElementById('student-course').value;
+            const status = document.getElementById('student-status').value;
+
+            const jsonBody = JSON.stringify({ email, course, status });
+            const payload = {
+                headline: name,
+                story_body: jsonBody,
+                hub_tag: '[STUDENT]'
+            };
+
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'Saving...';
+
+            try {
+                if (id) {
+                    await nic_supabase.from('academy_journal').update(payload).eq('id', id);
+                } else {
+                    await nic_supabase.from('academy_journal').insert([payload]);
+                }
+                closeStudentModal();
+                fetchStudents();
+            } catch(err) {
+                alert("Error saving student");
+            }
+            btn.innerText = originalText;
+        });
+
+        async function deleteStudent(id) {
+            if(confirm("Are you sure you want to delete this student record? This cannot be undone.")) {
+                try {
+                    await nic_supabase.from('academy_journal').delete().eq('id', id);
+                    fetchStudents();
+                } catch(e) {
+                    alert("Error deleting student");
+                }
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', fetchStudents);
+
 
         // Dynamic Mobile Sidebar Navigation & Hamburger Setup
         document.addEventListener('DOMContentLoaded', () => {
@@ -108,7 +376,7 @@
                 mobileHeader.innerHTML = `
                     <div style="display: flex; align-items: center; gap: 0.8rem;">
                         <img src="tess.jpeg" style="height: 32px; border-radius: 4px; object-fit: cover;">
-                        <span style="font-weight: 800; letter-spacing: 1px; font-size: 0.9rem; color: #fff;">NIC ADMIN</span>
+                        <span class="logo-text" style="font-weight: 800; letter-spacing: 1px; font-size: 0.9rem;">NIC ADMIN</span>
                     </div>
                     <button id="admin-hamburger" style="background: none; border: none; color: #fff; font-size: 1.3rem; cursor: pointer; padding: 0.5rem;">
                         <i class="fas fa-bars"></i>
@@ -143,5 +411,104 @@
             }
         });
     </script>
+
+    <!-- Admin Light Mode -->
+    <style>
+        body.admin-light { background: #f4f6f8 !important; color: #333 !important; }
+        body.admin-light .admin-sidebar { background: #ffffff !important; border-right: 1px solid #e1e4e8 !important; }
+        body.admin-light .admin-nav-link { color: #555 !important; }
+        body.admin-light .admin-nav-link:hover, body.admin-light .admin-nav-link.active { background: rgba(193, 154, 107, 0.1) !important; color: #c29a5b !important; }
+        body.admin-light .stat-card { background: #fff !important; border: 1px solid #e1e4e8 !important; box-shadow: 0 4px 15px rgba(0,0,0,0.02) !important; }
+        body.admin-light .data-table th { color: #666 !important; border-bottom: 1px solid #e1e4e8 !important; }
+        body.admin-light .data-table td { border-bottom: 1px solid #e1e4e8 !important; color: #333 !important; }
+        body.admin-light .admin-logo span { color: #333 !important; }
+        body.admin-light h1, body.admin-light h2, body.admin-light h3, body.admin-light h4 { color: #111 !important; }
+        body.admin-light p, body.admin-light div, body.admin-light span, body.admin-light label { color: #333 !important; }
+        body.admin-light input, body.admin-light textarea, body.admin-light select { background: #fff !important; border: 1px solid #ccc !important; color: #333 !important; }
+        body.admin-light .modal-content { background: #fff !important; color: #333 !important; border: 1px solid #eee !important; }
+        body.admin-light .admin-mobile-header { background: #fff !important; border-bottom: 1px solid #e1e4e8 !important; }
+        body.admin-light .admin-mobile-header span, body.admin-light #admin-hamburger { color: #333 !important; }
+        body.admin-light .dashboard-grid { color: #333 !important; }
+    </style>
+    <script>
+
+        
+        
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeBtn = document.getElementById('admin-theme-toggle');
+            if(themeBtn) {
+                if (localStorage.getItem('admin_theme') === 'light') {
+                    document.body.classList.add('admin-light');
+                    themeBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                }
+                themeBtn.addEventListener('click', () => {
+                    document.body.classList.toggle('admin-light');
+                    if (document.body.classList.contains('admin-light')) {
+                        localStorage.setItem('admin_theme', 'light');
+                        themeBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                    } else {
+                        localStorage.setItem('admin_theme', 'dark');
+                        themeBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                    }
+                });
+            }
+        });
+    
+    </script>
+<script>
+
+        function applyTextColors(isLight) {
+            const textEls = document.querySelectorAll('.text-muted, .logo-text, .admin-logo span');
+            textEls.forEach(el => {
+                if (isLight) {
+                    el.style.setProperty('color', '#000000', 'important');
+                    el.style.setProperty('opacity', '1', 'important');
+                    el.style.setProperty('visibility', 'visible', 'important');
+                } else {
+                    el.style.setProperty('color', 'rgba(255,255,255,0.7)', 'important');
+                }
+            });
+            // Also force the logo text to be fully white in dark mode
+            const logos = document.querySelectorAll('.logo-text');
+            logos.forEach(el => {
+                if(!isLight) el.style.setProperty('color', '#ffffff', 'important');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeBtn = document.getElementById('admin-theme-toggle');
+            if(themeBtn) {
+                const isLight = localStorage.getItem('admin_theme') === 'light';
+                if (isLight) {
+                    document.body.classList.add('admin-light');
+                    themeBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                    applyTextColors(true);
+                } else {
+                    applyTextColors(false);
+                }
+
+                // Remove existing listeners if we can by replacing the button clone
+                const newBtn = themeBtn.cloneNode(true);
+                themeBtn.parentNode.replaceChild(newBtn, themeBtn);
+                
+                newBtn.addEventListener('click', () => {
+                    document.body.classList.toggle('admin-light');
+                    const lightNow = document.body.classList.contains('admin-light');
+                    if (lightNow) {
+                        localStorage.setItem('admin_theme', 'light');
+                        newBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                        applyTextColors(true);
+                    } else {
+                        localStorage.setItem('admin_theme', 'dark');
+                        newBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                        applyTextColors(false);
+                    }
+                });
+            }
+        });
+    
+    </script>
 </body>
+
 </html>

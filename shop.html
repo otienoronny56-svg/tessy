@@ -27,7 +27,7 @@
     <meta name="twitter:description" content="Shop premium single-origin Kenyan coffee beans, elite brewing gear, and exclusive Nairobi Institute of Coffee merchandise.">
     <meta name="twitter:image" content="https://nairobiinstituteofcoffee.co.ke/assets/hex_motif.png">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=1784379713671">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
@@ -97,14 +97,19 @@
     </div>
 
     <!-- Page Header -->
-    <section class="hero" style="min-height: 40vh; padding-top: 160px; background: var(--bg-dark); text-align: center;">
-        <div class="container">
+    <section class="hero page-hero" style="background: var(--bg-dark); text-align: center;">
+        
+        <div class="subpage-decorations">
+            <i class="fas fa-leaf float-item float-leaf-left"></i>
+            <i class="fas fa-seedling float-item float-bean-right"></i>
+        </div>
+        <div class="container" style="position: relative; z-index: 1;">
             <div class="hero-content reveal-up active">
                 <span class="section-tag">The Collection</span>
-                <h1 style="font-size: 3.5rem; margin-bottom: 2rem;">Curated for Professionals</h1>
+                <h1 style="font-size: 3.5rem; margin: 0.2rem 0;">Curated for <span style="-webkit-text-fill-color: var(--secondary);">Professionals</span></h1>
                 
                 <!-- High-End Search -->
-                <div class="search-container" style="max-width: 600px; margin: 0 auto;">
+                <div class="search-container" style="max-width: 600px; margin: 0.5rem auto 0;">
                     <div style="position: relative;">
                         <i class="fas fa-search" style="position: absolute; left: 1.5rem; top: 50%; transform: translateY(-50%); color: var(--secondary);"></i>
                         <input type="text" id="shop-search" placeholder="Search by roast, origin or name..." 
@@ -115,7 +120,7 @@
         </div>
     </section>
 
-    <!-- Product Grid -->
+    <!-- The Collection -->
     <section class="section-padding">
         <div class="container">
             <div class="shop-grid" id="shop-grid-container">
@@ -337,6 +342,9 @@
             window.open(waUrl, '_blank');
         };
     </script>
+
+    <!-- Floating WhatsApp Button -->
+    
 
     <!-- Floating WhatsApp Button -->
     <a href="https://wa.me/254725446295" class="whatsapp-float" target="_blank" rel="noopener noreferrer">

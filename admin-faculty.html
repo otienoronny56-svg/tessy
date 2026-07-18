@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Faculty | NIC Admin</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=1784379713671">
     <link rel="icon" type="image/jpeg" href="tess.jpeg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -41,12 +41,22 @@
 
       gtag('config', 'G-D296Z1MSEE');
     </script>
+
+    <style id="brute-force-light-mode">
+        html body.admin-body.admin-light .text-muted,
+        html body.admin-body.admin-light .stat-card span,
+        html body.admin-body.admin-light .logo-text {
+            color: #555555 !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+    </style>
 </head>
 <body class="admin-body">
     <div class="admin-sidebar">
         <div class="admin-logo" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 4rem;">
             <img src="tess.jpeg" alt="Logo" style="height: 40px; border-radius: 6px;">
-            <span style="font-weight: 800; letter-spacing: 1px;">NIC ADMIN</span>
+            <span class="logo-text" style="font-weight: 800; letter-spacing: 1px;">NIC ADMIN</span>
         </div>
         <nav class="admin-nav">
             <a href="admin-dashboard.html" class="admin-nav-link">
@@ -92,21 +102,21 @@
             <div class="manager-card">
                 <h3>Add Faculty Member</h3>
                 <form id="add-faculty-form">
-                    <label style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Full Name</label>
+                    <label class="text-muted" style="font-size: 0.7rem;  text-transform: uppercase;">Full Name</label>
                     <input type="text" id="faculty-name" placeholder="e.g. James Kamau" required>
                     
-                    <label style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Professional Title / Role</label>
+                    <label class="text-muted" style="font-size: 0.7rem;  text-transform: uppercase;">Professional Title / Role</label>
                     <input type="text" id="faculty-role" placeholder="e.g. Lead Barista Instructor" required>
                     
-                    <label style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Profile Photo</label>
+                    <label class="text-muted" style="font-size: 0.7rem;  text-transform: uppercase;">Profile Photo</label>
                     <div class="upload-area" id="drop-zone">
                         <i class="fas fa-camera" style="font-size: 2rem; color: var(--secondary); margin-bottom: 1rem;"></i>
-                        <p style="font-size: 0.85rem; color: var(--text-muted);">Drop Profile Photo Here</p>
+                        <p class="text-muted" style="font-size: 0.85rem;">Drop Profile Photo Here</p>
                         <input type="file" id="file-input" accept="image/*" style="display: none;">
                         <img id="preview-img" class="upload-preview">
                     </div>
 
-                    <label style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Short Bio / Credentials</label>
+                    <label class="text-muted" style="font-size: 0.7rem;  text-transform: uppercase;">Short Bio / Credentials</label>
                     <textarea id="faculty-bio" placeholder="e.g. Certified SCA Professional with 7+ years of experience training competition-level baristas..." rows="5" required></textarea>
                     
                     <button type="submit" class="btn" style="width: 100%;">Add to Faculty</button>
@@ -170,7 +180,7 @@
                         </div>
                     `;
                 });
-                facultyList.innerHTML = html || '<p style="color: var(--text-muted); font-size: 0.85rem;">No dynamic faculty members added yet. Showing default static roster on public site.</p>';
+                facultyList.innerHTML = html || '<p class="text-muted" style="font-size: 0.85rem;">No dynamic faculty members added yet. Showing default static roster on public site.</p>';
             } catch (err) { console.error(err); }
         }
 
@@ -251,7 +261,7 @@
                 mobileHeader.innerHTML = `
                     <div style="display: flex; align-items: center; gap: 0.8rem;">
                         <img src="tess.jpeg" style="height: 32px; border-radius: 4px; object-fit: cover;">
-                        <span style="font-weight: 800; letter-spacing: 1px; font-size: 0.9rem; color: #fff;">NIC ADMIN</span>
+                        <span class="logo-text" style="font-weight: 800; letter-spacing: 1px; font-size: 0.9rem;">NIC ADMIN</span>
                     </div>
                     <button id="admin-hamburger" style="background: none; border: none; color: #fff; font-size: 1.3rem; cursor: pointer; padding: 0.5rem;">
                         <i class="fas fa-bars"></i>
@@ -285,6 +295,31 @@
                 overlay.addEventListener('click', closeSidebar);
             }
         });
+    </script>
+<script>
+
+        
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeBtn = document.getElementById('admin-theme-toggle');
+            if(themeBtn) {
+                if (localStorage.getItem('admin_theme') === 'light') {
+                    document.body.classList.add('admin-light');
+                    themeBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                }
+                themeBtn.addEventListener('click', () => {
+                    document.body.classList.toggle('admin-light');
+                    if (document.body.classList.contains('admin-light')) {
+                        localStorage.setItem('admin_theme', 'light');
+                        themeBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                    } else {
+                        localStorage.setItem('admin_theme', 'dark');
+                        themeBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                    }
+                });
+            }
+        });
+    
     </script>
 </body>
 </html>

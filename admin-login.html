@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login | Nairobi Institute of Coffee</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=1784379713671">
     <link rel="icon" type="image/jpeg" href="tess.jpeg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -69,26 +69,36 @@
 
       gtag('config', 'G-D296Z1MSEE');
     </script>
+
+    <style id="brute-force-light-mode">
+        html body.admin-body.admin-light .text-muted,
+        html body.admin-body.admin-light .stat-card span,
+        html body.admin-body.admin-light .logo-text {
+            color: #555555 !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+    </style>
 </head>
 <body class="admin-body">
     <div class="login-card reveal-up active">
         <img src="tess.jpeg" alt="Logo">
         <h2 style="margin-bottom: 0.5rem;">Admin Portal</h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">Authorized Access Only</p>
+        <p class="text-muted" style="font-size: 0.9rem;">Authorized Access Only</p>
 
         <form class="login-form" id="login-form">
             <div class="form-group">
                 <label>Username</label>
-                <input type="text" placeholder="esther_admin" id="username" required>
+                <input type="text" id="username" required>
             </div>
             <div class="form-group">
                 <label>Password</label>
-                <input type="password" placeholder="••••••••" id="password" required>
+                <input type="password" id="password" required>
             </div>
             <button type="submit" class="btn" style="width: 100%; padding: 1.2rem;">Sign In to Dashboard</button>
         </form>
         
-        <p style="margin-top: 2rem; font-size: 0.7rem; color: var(--text-muted);">
+        <p class="text-muted" style="margin-top: 2rem; font-size: 0.7rem;">
             Forgotten your credentials? Contact Systems by Ronny.
         </p>
     </div>
@@ -107,6 +117,85 @@
                 alert('Invalid Credentials. Access Denied.');
             }
         });
+    </script>
+<script>
+
+        
+        
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeBtn = document.getElementById('admin-theme-toggle');
+            if(themeBtn) {
+                if (localStorage.getItem('admin_theme') === 'light') {
+                    document.body.classList.add('admin-light');
+                    themeBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                }
+                themeBtn.addEventListener('click', () => {
+                    document.body.classList.toggle('admin-light');
+                    if (document.body.classList.contains('admin-light')) {
+                        localStorage.setItem('admin_theme', 'light');
+                        themeBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                    } else {
+                        localStorage.setItem('admin_theme', 'dark');
+                        themeBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                    }
+                });
+            }
+        });
+    
+    </script>
+<script>
+
+        function applyTextColors(isLight) {
+            const textEls = document.querySelectorAll('.text-muted, .logo-text, .admin-logo span');
+            textEls.forEach(el => {
+                if (isLight) {
+                    el.style.setProperty('color', '#000000', 'important');
+                    el.style.setProperty('opacity', '1', 'important');
+                    el.style.setProperty('visibility', 'visible', 'important');
+                } else {
+                    el.style.setProperty('color', 'rgba(255,255,255,0.7)', 'important');
+                }
+            });
+            // Also force the logo text to be fully white in dark mode
+            const logos = document.querySelectorAll('.logo-text');
+            logos.forEach(el => {
+                if(!isLight) el.style.setProperty('color', '#ffffff', 'important');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeBtn = document.getElementById('admin-theme-toggle');
+            if(themeBtn) {
+                const isLight = localStorage.getItem('admin_theme') === 'light';
+                if (isLight) {
+                    document.body.classList.add('admin-light');
+                    themeBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                    applyTextColors(true);
+                } else {
+                    applyTextColors(false);
+                }
+
+                // Remove existing listeners if we can by replacing the button clone
+                const newBtn = themeBtn.cloneNode(true);
+                themeBtn.parentNode.replaceChild(newBtn, themeBtn);
+                
+                newBtn.addEventListener('click', () => {
+                    document.body.classList.toggle('admin-light');
+                    const lightNow = document.body.classList.contains('admin-light');
+                    if (lightNow) {
+                        localStorage.setItem('admin_theme', 'light');
+                        newBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                        applyTextColors(true);
+                    } else {
+                        localStorage.setItem('admin_theme', 'dark');
+                        newBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                        applyTextColors(false);
+                    }
+                });
+            }
+        });
+    
     </script>
 </body>
 </html>

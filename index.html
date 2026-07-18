@@ -57,7 +57,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=1784379713671">
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -113,6 +113,58 @@
             50% { transform: scale(1); opacity: 1; }
             100% { transform: scale(0.9); opacity: 0.5; }
         }
+
+        /* Hero Decorations (Floating Parallax Leaves/Beans) */
+        .hero-decorations {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .float-item {
+            position: absolute;
+            opacity: 0.35;
+            filter: drop-shadow(0 15px 15px rgba(0,0,0,0.15));
+            animation: float-anim 12s ease-in-out infinite alternate;
+        }
+        .float-leaf-1 {
+            color: var(--secondary);
+            font-size: 14rem;
+            top: 15%;
+            right: 15%;
+            animation-duration: 15s;
+        }
+        .float-leaf-2 {
+            color: var(--primary);
+            font-size: 8rem;
+            bottom: 20%;
+            right: 30%;
+            transform: rotate(45deg);
+            animation-duration: 18s;
+            animation-delay: -5s;
+        }
+        .float-bean-1 {
+            color: var(--primary);
+            font-size: 10rem;
+            top: 45%;
+            right: 5%;
+            transform: rotate(-25deg);
+            animation-duration: 20s;
+            animation-delay: -8s;
+        }
+        @keyframes float-anim {
+            0% { transform: translateY(0px) rotate(0deg) scale(1); }
+            33% { transform: translateY(-30px) rotate(10deg) scale(1.05); }
+            66% { transform: translateY(15px) rotate(-8deg) scale(0.95); }
+            100% { transform: translateY(-10px) rotate(5deg) scale(1); }
+        }
+        @media (max-width: 1024px) {
+            .hero-decorations { display: none; }
+        }
     </style>
 
     <!-- Google tag (gtag.js) -->
@@ -152,11 +204,16 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero" id="hero">
+    <section class="hero" id="hero" style="position: relative;">
         <div class="hero-bg">
             <img src="assets/hero_coffee_realistic.png" alt="Specialty Coffee Brewing" style="opacity: 0.15;" class="parallax">
         </div>
-        <div class="container">
+        <div class="hero-decorations">
+            <i class="fas fa-leaf float-item float-leaf-1"></i>
+            <i class="fas fa-leaf float-item float-leaf-2"></i>
+            <i class="fas fa-seedling float-item float-bean-1"></i>
+        </div>
+        <div class="container" style="position: relative; z-index: 1;">
             <div class="hero-content reveal-up active">
                 <div class="badge-container">
                     <span class="badge">Champion Instructors</span>
@@ -230,6 +287,7 @@
                         <li><i class="fas fa-check-circle"></i> Barista Skills – Latte Art & International Recipes</li>
                         <li><i class="fas fa-check-circle"></i> Coffee Brewing Module</li>
                         <li><i class="fas fa-check-circle"></i> Green Coffee Module</li>
+                        <li><i class="fas fa-check-circle"></i> Green Grading & Physical Evaluation</li>
                         <li><i class="fas fa-check-circle"></i> Coffee Sensory Skills / Grading / Cupping</li>
                         <li><i class="fas fa-check-circle"></i> Coffee Roasting Education</li>
                         <li><i class="fas fa-check-circle"></i> Coffee Machinery Technology</li>
@@ -248,6 +306,7 @@
                         <li><i class="fas fa-check-circle"></i> Sustainable Coffee Management</li>
                         <li><i class="fas fa-check-circle"></i> Coffee Trade Certification Registration / Requirements and Compliance</li>
                         <li><i class="fas fa-check-circle"></i> Good Trade Certification (G4T) Studies – Beyond Fairness</li>
+                        <li><i class="fas fa-check-circle"></i> Coffee Trading & Economics</li>
                         <li><i class="fas fa-check-circle"></i> Sustainable Coffee Supply Chain Management Education</li>
                         <li><i class="fas fa-check-circle"></i> Coffee Logistics Module (Import / Export) / Direct Trade of Green & Roasted Coffee</li>
                         <li><i class="fas fa-check-circle"></i> Fundamentals of Sustainable Coffee Trade & Logistics in the Age of Digital Information</li>
@@ -297,7 +356,7 @@
         <div class="container">
             <div class="about-grid">
                 <div class="about-image reveal-left">
-                    <img src="assets/tess_ochieng_realistic.png" alt="Esther 'Tess' Ochieng - Professional Barista" class="float-anim">
+                    <img id="tess-photo-home" src="assets/barista-1.webp" alt="Esther 'Tess' Ochieng - Professional Barista" class="float-anim">
                 </div>
                 <div class="about-content reveal-right">
                     <span class="section-tag">Our Faculty & Experts</span>
@@ -675,6 +734,29 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        (async () => {
+            try {
+                const _sb = supabase.createClient(
+                    'https://ouuhirckiavcvgqlpriw.supabase.co',
+                    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im91dWhpcmNraWF2Y3ZncWxwcml3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM5MTYyNDUsImV4cCI6MjA4OTQ5MjI0NX0.l5diE9bfcRQo8ZSMsAx-alG89GFifGA11hA059zDhXM'
+                );
+                const { data } = await _sb
+                    .from('academy_journal')
+                    .select('cover_image')
+                    .eq('headline', 'tess_photo_url')
+                    .single();
+                if (data && data.cover_image) {
+                    const img = document.getElementById('tess-photo-home');
+                    if (img) img.src = data.cover_image;
+                }
+            } catch(e) {}
+        })();
+    </script>
+
+    <!-- Floating WhatsApp Button -->
+    
 
     <!-- Floating WhatsApp Button -->
     <a href="https://wa.me/254725446295" class="whatsapp-float" target="_blank" rel="noopener noreferrer">

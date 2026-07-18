@@ -385,6 +385,30 @@ img {
                 var(--bg-deep);
 }
 
+/* Sub-page header - no wasted space */
+.page-hero {
+    min-height: 0 !important;
+    padding-top: 80px !important;
+    padding-bottom: 0 !important;
+}
+
+.page-hero .hero-content {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.page-hero h1 {
+    margin-bottom: 0 !important;
+}
+
+/* Kill gap between sub-page header and its content section */
+.page-hero + section,
+.page-hero + .section-padding,
+.page-hero + div {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
 .hero-bg {
     position: absolute;
     top: 0;
@@ -2095,4 +2119,389 @@ img {
 }
 .partner-hario:hover {
     border-color: rgba(43, 138, 141, 0.3);
+}
+
+/* Subpage Parallax Decorations */
+.subpage-decorations {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+/* Re-using .float-item and float-anim from index.html (already copied here if we want, but wait, index.html has it in its own <style> block, so we must add it globally) */
+.float-item {
+    position: absolute;
+    opacity: 0.35;
+    filter: drop-shadow(0 15px 15px rgba(0,0,0,0.15));
+    animation: float-anim 12s ease-in-out infinite alternate;
+}
+@keyframes float-anim {
+    0% { transform: translateY(0px) rotate(0deg) scale(1); }
+    33% { transform: translateY(-30px) rotate(10deg) scale(1.05); }
+    66% { transform: translateY(15px) rotate(-8deg) scale(0.95); }
+    100% { transform: translateY(-10px) rotate(5deg) scale(1); }
+}
+
+.float-leaf-left {
+    color: var(--secondary);
+    font-size: 5rem;
+    top: 30%;
+    left: 8%;
+    animation-duration: 16s;
+    animation-delay: -2s;
+}
+.float-bean-right {
+    color: var(--primary);
+    font-size: 5rem;
+    top: 20%;
+    right: 8%;
+    transform: rotate(25deg);
+    animation-duration: 18s;
+    animation-delay: -7s;
+}
+@media (max-width: 1024px) {
+    .subpage-decorations { display: none; }
+}
+
+
+/* ==========================================
+   BRUTAL LIGHT MODE OVERRIDES
+   ========================================== */
+html body.admin-body.admin-light {
+    background-color: #f4f6f8 !important;
+    background-image: none !important;
+    color: #333333 !important;
+}
+
+html body.admin-body.admin-light .admin-sidebar {
+    background-color: #ffffff !important;
+    border-right: 1px solid #e1e4e8 !important;
+}
+
+html body.admin-body.admin-light .admin-main {
+    background-color: #f4f6f8 !important;
+}
+
+html body.admin-body.admin-light .admin-nav-link {
+    color: #555555 !important;
+}
+
+html body.admin-body.admin-light .admin-nav-link:hover, 
+html body.admin-body.admin-light .admin-nav-link.active {
+    background-color: rgba(193, 154, 107, 0.1) !important;
+    color: #c29a5b !important;
+}
+
+html body.admin-body.admin-light .stat-card {
+    background-color: #ffffff !important;
+    border: 1px solid #e1e4e8 !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02) !important;
+}
+
+html body.admin-body.admin-light .stat-card span {
+    color: #777777 !important;
+}
+
+html body.admin-body.admin-light .stat-card h2,
+html body.admin-body.admin-light .stat-card h3 {
+    color: #111111 !important;
+}
+
+html body.admin-body.admin-light .data-table th {
+    color: #666666 !important;
+    border-bottom: 1px solid #e1e4e8 !important;
+    background-color: #fafafa !important;
+}
+
+html body.admin-body.admin-light .data-table td {
+    border-bottom: 1px solid #e1e4e8 !important;
+    color: #333333 !important;
+}
+
+html body.admin-body.admin-light .data-table tr:hover {
+    background-color: #f9f9f9 !important;
+}
+
+html body.admin-body.admin-light .admin-logo span {
+    color: #111111 !important;
+}
+
+html body.admin-body.admin-light h1, 
+html body.admin-body.admin-light h2, 
+html body.admin-body.admin-light h3, 
+html body.admin-body.admin-light h4 {
+    color: #111111 !important;
+}
+
+html body.admin-body.admin-light p, 
+html body.admin-body.admin-light div {
+    color: #333333 !important;
+}
+
+html body.admin-body.admin-light input, 
+html body.admin-body.admin-light textarea, 
+html body.admin-body.admin-light select {
+    background-color: #ffffff !important;
+    border: 1px solid #cccccc !important;
+    color: #333333 !important;
+}
+
+html body.admin-body.admin-light .modal-content {
+    background-color: #ffffff !important;
+    color: #333333 !important;
+    border: 1px solid #eeeeee !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+}
+
+html body.admin-body.admin-light .admin-mobile-header {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e1e4e8 !important;
+}
+
+html body.admin-body.admin-light .admin-mobile-header span, 
+html body.admin-body.admin-light #admin-hamburger {
+    color: #333333 !important;
+}
+
+html body.admin-body.admin-light .dashboard-grid,
+html body.admin-body.admin-light .manager-card {
+    background-color: #ffffff !important;
+    border: 1px solid #e1e4e8 !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02) !important;
+}
+
+
+/* ==========================================
+   PREMIUM ADMIN BUTTONS
+   ========================================== */
+.btn-small {
+    background: linear-gradient(135deg, var(--secondary) 0%, #b8860b 100%);
+    color: #111 !important;
+    border: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px !important;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(220, 168, 66, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+.btn-small:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(220, 168, 66, 0.35);
+}
+
+/* Light Mode Overrides for Buttons */
+html body.admin-body.admin-light .btn-small {
+    background: linear-gradient(135deg, #2D7252 0%, #1a4d36 100%); /* Premium Green for light mode */
+    color: #fff !important;
+    box-shadow: 0 4px 15px rgba(45, 114, 82, 0.2);
+}
+html body.admin-body.admin-light .btn-small:hover {
+    box-shadow: 0 8px 25px rgba(45, 114, 82, 0.35);
+}
+
+
+html body.admin-body.admin-light {
+    --text-muted: #777777 !important;
+    --text-light: #444444 !important;
+}
+
+
+/* Muted text utility class to replace inline styles */
+.text-muted {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+html body.admin-body.admin-light .text-muted {
+    color: #777777 !important;
+}
+
+/* Force Admin Logo Text to be visible */
+.admin-logo span {
+    color: #ffffff !important;
+}
+html body.admin-body.admin-light .admin-logo span {
+    color: #111111 !important;
+}
+html body.admin-body.admin-light .admin-mobile-header span {
+    color: #111111 !important;
+}
+
+
+/* ==========================================================================
+   GLOBAL LIGHT MODE OVERRIDES FOR TYPOGRAPHY & CONTRAST
+   ========================================================================== */
+html body.admin-body.admin-light h1, 
+html body.admin-body.admin-light h2, 
+html body.admin-body.admin-light h3, 
+html body.admin-body.admin-light h4, 
+html body.admin-body.admin-light h5, 
+html body.admin-body.admin-light h6, 
+html body.admin-body.admin-light th {
+    color: #111111 !important;
+}
+
+html body.admin-body.admin-light p, 
+html body.admin-body.admin-light span,
+html body.admin-body.admin-light label,
+html body.admin-body.admin-light td {
+    color: #333333 !important;
+}
+
+/* Ensure secondary accent/gold text is readable on white backgrounds */
+html body.admin-body.admin-light span[style*="color: var(--secondary)"],
+html body.admin-body.admin-light span[style*="color:var(--secondary)"],
+html body.admin-body.admin-light .text-muted[style*="color: var(--secondary)"],
+html body.admin-body.admin-light .text-muted[style*="color:var(--secondary)"] {
+    color: #b58241 !important; /* Slightly darker gold/bronze for AA contrast compliance */
+}
+
+/* Specific fix for lists (products, blogs, courses, faculty) in light mode */
+html body.admin-body.admin-light #current-collection h5,
+html body.admin-body.admin-light #blog-list h5,
+html body.admin-body.admin-light #course-list h5,
+html body.admin-body.admin-light #faculty-list h5,
+html body.admin-body.admin-light .manager-card h5,
+html body.admin-body.admin-light .stat-card h5 {
+    color: #111111 !important;
+}
+
+html body.admin-body.admin-light #current-collection span,
+html body.admin-body.admin-light #blog-list span,
+html body.admin-body.admin-light #course-list span,
+html body.admin-body.admin-light #faculty-list span {
+    color: #666666 !important;
+}
+
+
+/* ==========================================================================
+   PREMIUM STATUS BADGES
+   ========================================================================== */
+.status-badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+/* Dark Mode defaults */
+.status-active, .status-completed, .status-dropped, .status-queued {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+.status-active {
+    color: #4CAF50 !important;
+    background: rgba(76, 175, 80, 0.15) !important;
+}
+.status-completed {
+    color: #C19A6B !important;
+    background: rgba(193, 154, 107, 0.15) !important;
+}
+.status-queued {
+    color: #C19A6B !important;
+    background: rgba(193, 154, 107, 0.15) !important;
+}
+.status-dropped {
+    color: #E76F51 !important;
+    background: rgba(231, 111, 81, 0.15) !important;
+}
+
+/* Light Mode Overrides */
+html body.admin-body.admin-light .status-active {
+    color: #2D7252 !important;
+    background: #e8f5e9 !important;
+}
+html body.admin-body.admin-light .status-completed {
+    color: #b58241 !important;
+    background: #fdf6ec !important;
+}
+html body.admin-body.admin-light .status-queued {
+    color: #b58241 !important;
+    background: #fdf6ec !important;
+}
+html body.admin-body.admin-light .status-dropped {
+    color: #c0392b !important;
+    background: #fdeae8 !important;
+}
+
+
+/* ==========================================================================
+   ULTRA-COMPLIANT LIGHT MODE & STATUS BADGES (BUILT FOR MAX CONTRAST)
+   ========================================================================== */
+html body.admin-body.admin-light h1, 
+html body.admin-body.admin-light h2, 
+html body.admin-body.admin-light h3, 
+html body.admin-body.admin-light h4, 
+html body.admin-body.admin-light h5, 
+html body.admin-body.admin-light h6, 
+html body.admin-body.admin-light th {
+    color: #111111 !important;
+}
+
+html body.admin-body.admin-light p, 
+html body.admin-body.admin-light span:not(.status-badge),
+html body.admin-body.admin-light label,
+html body.admin-body.admin-light td {
+    color: #222222 !important;
+}
+
+html body.admin-body.admin-light .text-muted {
+    color: #555555 !important;
+}
+
+html body.admin-body.admin-light .logo-text {
+    color: #111111 !important;
+}
+
+/* Status Badges Styling */
+.status-badge {
+    display: inline-block !important;
+    padding: 0.4rem 0.9rem !important;
+    border-radius: 20px !important;
+    font-size: 0.75rem !important;
+    font-weight: 800 !important; /* Maximum Boldness */
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Dark Mode defaults */
+.status-active {
+    color: #4CAF50 !important;
+    background: rgba(76, 175, 80, 0.15) !important;
+}
+.status-completed, .status-queued {
+    color: #C19A6B !important;
+    background: rgba(193, 154, 107, 0.15) !important;
+}
+.status-dropped {
+    color: #E76F51 !important;
+    background: rgba(231, 111, 81, 0.15) !important;
+}
+
+/* Light Mode High-Contrast Overrides */
+html body.admin-body.admin-light .status-active {
+    color: #1b4d22 !important; /* Deep Forest Green */
+    background: #c8e6c9 !important; /* Rich light-green bg */
+}
+html body.admin-body.admin-light .status-completed,
+html body.admin-body.admin-light .status-queued {
+    color: #7a5416 !important; /* Deep Bronze/Gold */
+    background: #ffe0b2 !important; /* Rich light-gold bg */
+}
+html body.admin-body.admin-light .status-dropped {
+    color: #7b241c !important; /* Deep Crimson */
+    background: #ffcdd2 !important; /* Rich light-red bg */
 }

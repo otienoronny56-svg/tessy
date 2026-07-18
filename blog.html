@@ -27,7 +27,7 @@
     <meta name="twitter:description" content="Read weekly updates from our sensory lab and roasting facilities. Elevate your coffee vocabulary.">
     <meta name="twitter:image" content="https://nairobiinstituteofcoffee.co.ke/assets/blog_v60.png">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=1784379713671">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
@@ -58,7 +58,7 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">Our Faculty</a></li>
                 <li><a href="courses.html">Courses</a></li>
-                        <li><a href="tel:+254725446295"><i class="fas fa-phone"></i> +254 725 446295</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
                 <li><a href="shop.html">Shop</a></li>
                 <li><a href="contact.html">Enroll</a></li>
             </ul>
@@ -71,11 +71,16 @@
     </nav>
 
     <!-- Blog Header -->
-    <section class="hero" style="min-height: 45vh; padding-top: 160px; background: var(--bg-dark); text-align: center;">
-        <div class="container">
+    <section class="hero page-hero" style="background: var(--bg-dark); text-align: center;">
+        
+        <div class="subpage-decorations">
+            <i class="fas fa-leaf float-item float-leaf-left"></i>
+            <i class="fas fa-seedling float-item float-bean-right"></i>
+        </div>
+        <div class="container" style="position: relative; z-index: 1;">
             <div class="hero-content reveal-up active">
                 <span class="section-tag">The Journal</span>
-                <h1 style="font-size: 3.5rem; margin-bottom: 2rem;">Insights from <br> the Roastery</h1>
+                <h1 style="font-size: 3.5rem; margin: 0.2rem 0 0.8rem;">Insights from <br> the Roastery</h1>
                 
                 <!-- Blog Search -->
                 <div class="search-container" style="max-width: 600px; margin: 0 auto;">
@@ -92,11 +97,11 @@
     <!-- Blog Grid -->
     <section class="section-padding">
         <div class="container">
-            <div class="blog-grid" id="blog-grid-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 3rem;">
+            <div class="blog-grid" id="blog-grid-container" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem;">
                 <!-- Skeletons -->
-                <div class="skeleton" style="height: 450px;"></div>
-                <div class="skeleton" style="height: 450px;"></div>
-                <div class="skeleton" style="height: 450px;"></div>
+                <div class="skeleton" style="height: 320px;"></div>
+                <div class="skeleton" style="height: 320px;"></div>
+                <div class="skeleton" style="height: 320px;"></div>
             </div>
         </div>
     </section>
@@ -151,15 +156,15 @@
             let html = '';
             blogs.forEach((post, index) => {
                 html += `
-                    <article class="blog-card reveal-up active" style="transition-delay: ${index * 0.1}s; background: var(--glass); border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-border);">
-                        <div style="height: 250px; overflow: hidden;">
+                    <article class="blog-card reveal-up active" style="transition-delay: ${index * 0.1}s; background: var(--glass); border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-border);">
+                        <div style="height: 180px; overflow: hidden;">
                             <img src="${post.cover_image}" alt="${post.headline}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
                         </div>
-                        <div style="padding: 2rem;">
-                            <span class="section-tag" style="font-size: 0.6rem;">${post.hub_tag}</span>
-                            <h3 style="margin: 1rem 0; font-size: 1.2rem; line-height: 1.4;">${post.headline}</h3>
-                            <p style="font-size: 0.85rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 1.5rem;">${post.story_body}</p>
-                            <a href="post.html?id=${post.id}" class="text-link" style="font-size: 0.8rem; letter-spacing: 2px;">READ STORY <i class="fas fa-arrow-right"></i></a>
+                        <div style="padding: 1.4rem;">
+                            <span class="section-tag" style="font-size: 0.55rem;">${post.hub_tag}</span>
+                            <h3 style="margin: 0.7rem 0 0.5rem; font-size: 1rem; line-height: 1.4;">${post.headline}</h3>
+                            <p style="font-size: 0.78rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 1rem;">${post.story_body}</p>
+                            <a href="post.html?id=${post.id}" class="text-link" style="font-size: 0.75rem; letter-spacing: 2px;">READ STORY <i class="fas fa-arrow-right"></i></a>
                         </div>
                     </article>
                 `;
@@ -177,6 +182,9 @@
             renderBlogs(filtered);
         };
     </script>
+
+    <!-- Floating WhatsApp Button -->
+    
 
     <!-- Floating WhatsApp Button -->
     <a href="https://wa.me/254725446295" class="whatsapp-float" target="_blank" rel="noopener noreferrer">

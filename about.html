@@ -27,7 +27,7 @@
     <meta name="twitter:description" content="Meet our elite team of SCA certified trainers, roasters, and champion baristas. Discover our state-of-the-art sensory training lab.">
     <meta name="twitter:image" content="https://nairobiinstituteofcoffee.co.ke/assets/coffee_training_realistic.png">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=1784379713671">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
@@ -156,8 +156,13 @@
     </nav>
 
     <!-- Page Header -->
-    <section class="hero" style="min-height: 40vh; padding-top: 160px; background: var(--bg-dark);">
-        <div class="container">
+    <section class="hero page-hero" style="background: var(--bg-dark); position: relative; overflow: hidden;">
+        
+        <div class="subpage-decorations">
+            <i class="fas fa-leaf float-item float-leaf-left"></i>
+            <i class="fas fa-seedling float-item float-bean-right"></i>
+        </div>
+        <div class="container" style="position: relative; z-index: 1;">
             <div class="hero-content reveal-up active">
                 <span class="section-tag">Faculty & Vision</span>
                 <h1 style="font-size: 3.5rem;">Expert Coffee <br> Educators</h1>
@@ -170,7 +175,7 @@
         <div class="container">
             <div class="about-grid">
                 <div class="about-image reveal-left">
-                    <img src="assets/tess_ochieng_realistic.png" alt="Esther 'Tess' Ochieng - Professional Barista" class="float-anim">
+                    <img id="tess-photo-hero" src="assets/barista-1.webp" alt="Esther 'Tess' Ochieng - Professional Barista" class="float-anim">
                 </div>
                 <div class="about-content reveal-right">
                     <span class="section-tag">Founder & Director</span>
@@ -257,8 +262,8 @@
         </div>
     </section>
 
-    <!-- Meet the Faculty Section -->
-    <section class="section-padding" style="background: var(--bg-deep); border-top: 1px solid var(--glass-border);">
+    <!-- Faculty Grid -->
+    <section class="section-padding" style="padding-top: 2rem; background: var(--bg-deep); border-top: 1px solid var(--glass-border);">
         <div class="container">
             <div style="text-align: center; margin-bottom: 5rem;">
                 <span class="section-tag">Elite Faculty</span>
@@ -270,7 +275,7 @@
                 <!-- Esther Tess Ochieng -->
                 <div class="team-card reveal-up">
                     <div class="team-img-wrapper">
-                        <img src="assets/tess_ochieng_realistic.png" alt="Esther 'Tess' Ochieng">
+                        <img id="tess-photo-card" src="assets/barista-1.webp" alt="Esther 'Tess' Ochieng">
                     </div>
                     <div class="team-info">
                         <span>Founder & Director</span>
@@ -409,7 +414,27 @@
                 console.error("Error loading dynamic faculty:", err);
             }
         }
+        // Load Tess dynamic photo from admin panel
+        (async () => {
+            try {
+                const { data } = await _supabase
+                    .from('academy_journal')
+                    .select('cover_image')
+                    .eq('headline', 'tess_photo_url')
+                    .single();
+                if (data && data.cover_image) {
+                    const url = data.cover_image;
+                    const h = document.getElementById('tess-photo-hero');
+                    const c = document.getElementById('tess-photo-card');
+                    if (h) h.src = url;
+                    if (c) c.src = url;
+                }
+            } catch(e) {}
+        })();
     </script>
+
+    <!-- Floating WhatsApp Button -->
+    
 
     <!-- Floating WhatsApp Button -->
     <a href="https://wa.me/254725446295" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
