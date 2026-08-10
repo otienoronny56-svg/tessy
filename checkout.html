@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secure Checkout | Nairobi Institute of Coffee</title>
+    <title>Secure Checkout | Aurevia Coffee Institute</title>
     <link rel="stylesheet" href="style.css?v=1784379713671">
-    <link rel="icon" type="image/jpeg" href="tess.jpeg">
+    <link rel="icon" type="image/jpeg" href="new logo.jpeg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
@@ -29,7 +29,7 @@
     <!-- Simple Nav -->
     <nav style="padding: 2rem 0; border-bottom: 1px solid var(--glass-border);">
         <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
-            <a href="index.html"><img src="tess.jpeg" alt="Logo" style="height: 40px; border-radius: 4px;"></a>
+            <a href="index.html"><img src="new logo.jpeg" alt="Logo" style="height: 40px; border-radius: 4px;"></a>
             <a href="shop.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;"><i class="fas fa-arrow-left"></i> Back to Shop</a>
         </div>
     </nav>
@@ -118,7 +118,7 @@
                 <i class="fas fa-check" style="color: white; font-size: 2.5rem;"></i>
             </div>
             <h2 style="margin-bottom: 1rem;">Order Placed!</h2>
-            <p style="color: var(--text-muted); margin-bottom: 2rem;">Thank you for your order. We've sent a payment request to your phone. Your order ID is <strong id="order-id">#NIC-8829</strong>.</p>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Thank you for your order. We've sent a payment request to your phone. Your order ID is <strong id="order-id">#ACI-8829</strong>.</p>
             
         </div>
     </div>
@@ -167,7 +167,7 @@
             const phone = e.target.querySelector('input[type="tel"]').value;
             const address = e.target.querySelectorAll('input[type="text"]')[1].value;
             const landmark = e.target.querySelectorAll('input[type="text"]')[2].value;
-            const orderId = '#NIC-' + Math.floor(1000 + Math.random() * 9000);
+            const orderId = '#ACI-' + Math.floor(1000 + Math.random() * 9000);
 
             let subtotal = 0;
             cart.forEach(item => subtotal += item.price);
@@ -194,7 +194,7 @@
             }
 
             // 2. Format WhatsApp Message
-            let message = `*New Order from Nairobi Institute of Coffee*%0A`;
+            let message = `*New Order from Aurevia Coffee Institute*%0A`;
             message += `--------------------------------%0A`;
             message += `*Order ID:* ${orderId}%0A`;
             message += `*Customer:* ${name}%0A`;

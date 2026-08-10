@@ -12,4 +12,4 @@ Disallow: /admin-students.html
 Disallow: /admin-guide.html
 Disallow: /checkout.html
 
-Sitemap: https://nairobiinstituteofcoffee.co.ke/sitemap.xml
+Sitemap: https://aureviacoffeeinstitute.co.ke/sitemap.xml
