@@ -158,4 +158,28 @@ document.addEventListener('DOMContentLoaded', () => {
             item.classList.toggle('active');
         });
     });
+
+    // Top Promo Announcement Bar Handler
+    const promoBar = document.getElementById('promoBar');
+    const closePromoBtn = document.getElementById('closePromo');
+    if (promoBar) {
+        if (sessionStorage.getItem('promo_10off_closed') === 'true') {
+            promoBar.classList.add('is-closed');
+        }
+        if (closePromoBtn) {
+            closePromoBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                promoBar.classList.add('is-closed');
+                sessionStorage.setItem('promo_10off_closed', 'true');
+            });
+        }
+    }
+
+    // Auto-select course in enrollment form if URL parameter exists
+    const urlParams = new URLSearchParams(window.location.search);
+    const courseParam = urlParams.get('course');
+    const courseSelect = document.getElementById('course-select');
+    if (courseParam && courseSelect) {
+        courseSelect.value = courseParam;
+    }
 });

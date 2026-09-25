@@ -27,7 +27,7 @@
     <meta name="twitter:description" content="Secure your spot in our upcoming intake. Join East Africa's premier coffee academy.">
     <meta name="twitter:image" content="https://aureviacoffeeinstitute.co.ke/assets/graduation.png">
 
-    <link rel="stylesheet" href="style.css?v=1784379713671">
+    <link rel="stylesheet" href="style.css?v=offer10">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .custom-cursor {
@@ -99,7 +99,19 @@
     <div class="scroll-progress" id="progress"></div>
 
     <!-- Navigation -->
-    <nav id="navbar">
+    <nav id="navbar" class="has-promo">
+        <div class="top-promo-bar" id="promoBar">
+            <div class="container promo-bar-inner">
+                <div class="promo-left">
+                    <span class="promo-badge-pill"><i class="fas fa-tag"></i> 10% OFF</span>
+                    <span class="promo-text">Limited Intake Special: Enjoy <strong>10% Tuition Discount</strong> on all barista & coffee courses!</span>
+                </div>
+                <div class="promo-right">
+                    <a href="#enroll-form" class="promo-cta-btn">Claim Offer <i class="fas fa-arrow-right"></i></a>
+                    <button class="promo-close-btn" id="closePromo" aria-label="Close Announcement">&times;</button>
+                </div>
+            </div>
+        </div>
         <div class="container">
             <a href="index.html" class="logo-container">
                 <img src="new logo.jpeg" alt="Aurevia Coffee Institute Logo">
@@ -129,7 +141,7 @@
         </div>
         <div class="container" style="position: relative; z-index: 1;">
             <div class="hero-content reveal-up active">
-                <span class="section-tag">Contact</span>
+                <span class="section-tag">Admissions &amp; Intake</span>
                 <h1 style="font-size: 3.5rem; margin-bottom: 0;">Join the <br> Academy</h1>
             </div>
         </div>
@@ -181,18 +193,31 @@
                 </div>
                 <div class="reveal-right">
                     <div class="glass" style="padding: 3rem; border-radius: 20px;">
-                        <h3 style="margin-bottom: 2rem;">Enrollment Form</h3>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3 style="margin: 0;">Enrollment Form</h3>
+                            <span class="course-discount-ribbon" style="position: static; font-size: 0.72rem;">10% OFF ACTIVE</span>
+                        </div>
+                        
+                        <div style="background: rgba(220,168,66,0.12); border: 1px solid rgba(220,168,66,0.3); border-radius: 10px; padding: 0.85rem 1.1rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; font-size: 0.85rem;">
+                            <i class="fas fa-tag" style="color: var(--secondary); font-size: 1.1rem;"></i>
+                            <span><strong>10% Cohort Discount:</strong> Register today to lock in your discounted tuition for the upcoming intake!</span>
+                        </div>
+
                         <form id="enroll-form" style="display: grid; gap: 1.5rem;">
-                            <input type="text" placeholder="Your Name" required style="padding: 1.2rem; background: #ffffff; border: 1.5px solid rgba(49, 33, 23, 0.15); color: var(--primary); border-radius: 8px; font-family: inherit; font-size: 0.95rem; outline: none; transition: var(--transition);">
-                            <input type="email" placeholder="Your Email" required style="padding: 1.2rem; background: #ffffff; border: 1.5px solid rgba(49, 33, 23, 0.15); color: var(--primary); border-radius: 8px; font-family: inherit; font-size: 0.95rem; outline: none; transition: var(--transition);">
-                            <select required style="padding: 1.2rem; background: #ffffff; border: 1.5px solid rgba(49, 33, 23, 0.15); color: var(--primary); border-radius: 8px; font-family: inherit; font-size: 0.95rem; outline: none; transition: var(--transition);">
-                                <option value="" style="color: rgba(49,33,23,0.5);">Select a Course</option>
-                                <option value="barista" style="color: var(--primary);">Barista Foundations</option>
-                                <option value="roasting" style="color: var(--primary);">Roasting Science</option>
+                            <input type="text" placeholder="Your Full Name" required style="padding: 1.2rem; background: #ffffff; border: 1.5px solid rgba(49, 33, 23, 0.15); color: var(--primary); border-radius: 8px; font-family: inherit; font-size: 0.95rem; outline: none; transition: var(--transition);">
+                            <input type="email" placeholder="Your Email Address" required style="padding: 1.2rem; background: #ffffff; border: 1.5px solid rgba(49, 33, 23, 0.15); color: var(--primary); border-radius: 8px; font-family: inherit; font-size: 0.95rem; outline: none; transition: var(--transition);">
+                            <input type="tel" placeholder="Phone / WhatsApp Number" required style="padding: 1.2rem; background: #ffffff; border: 1.5px solid rgba(49, 33, 23, 0.15); color: var(--primary); border-radius: 8px; font-family: inherit; font-size: 0.95rem; outline: none; transition: var(--transition);">
+                            <select id="course-select" required style="padding: 1.2rem; background: #ffffff; border: 1.5px solid rgba(49, 33, 23, 0.15); color: var(--primary); border-radius: 8px; font-family: inherit; font-size: 0.95rem; outline: none; transition: var(--transition);">
+                                <option value="" style="color: rgba(49,33,23,0.5);">Select a Course (10% Discount Applied)</option>
+                                <option value="foundation" style="color: var(--primary);">SCA Foundation Level (10% OFF &bull; KES 29,250)</option>
+                                <option value="intermediate" style="color: var(--primary);">SCA Intermediate Level (10% OFF &bull; KES 52,650)</option>
+                                <option value="professional" style="color: var(--primary);">SCA Professional Level (10% OFF &bull; KES 64,350)</option>
+                                <option value="local" style="color: var(--primary);">Local Coffee Professional (10% OFF &bull; KES 54,000)</option>
+                                <option value="roasting" style="color: var(--primary);">Roasting Science &amp; Technology</option>
                                 <option value="latte" style="color: var(--primary);">Latte Art Masterclass</option>
                             </select>
-                            <textarea placeholder="Your Message (Optional)" rows="4" style="padding: 1.2rem; background: #ffffff; border: 1.5px solid rgba(49, 33, 23, 0.15); color: var(--primary); border-radius: 8px; font-family: inherit; font-size: 0.95rem; outline: none; transition: var(--transition);"></textarea>
-                            <button type="submit" class="btn" style="width: 100%; cursor: pointer; border: none;">Request Details</button>
+                            <textarea placeholder="Your Message or Preferred Starting Date (Optional)" rows="4" style="padding: 1.2rem; background: #ffffff; border: 1.5px solid rgba(49, 33, 23, 0.15); color: var(--primary); border-radius: 8px; font-family: inherit; font-size: 0.95rem; outline: none; transition: var(--transition);"></textarea>
+                            <button type="submit" class="btn" style="width: 100%; cursor: pointer; border: none; font-size: 1rem; padding: 1.1rem;">Claim 10% Discount &amp; Register</button>
                         </form>
                     </div>
                 </div>

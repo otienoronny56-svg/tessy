@@ -2505,3 +2505,468 @@ html body.admin-body.admin-light .status-dropped {
     color: #7b241c !important; /* Deep Crimson */
     background: #ffcdd2 !important; /* Rich light-red bg */
 }
+
+/* ========================================================
+   PROMOTIONAL OFFER & 10% DISCOUNT STYLES
+   ======================================================== */
+
+/* Top Announcement Banner */
+.top-promo-bar {
+    background: linear-gradient(90deg, #180D06 0%, #2A170C 40%, #1F1109 100%);
+    border-bottom: 1px solid rgba(220, 168, 66, 0.35);
+    color: #FAF6F0;
+    font-size: 0.85rem;
+    position: relative;
+    z-index: 10002;
+    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, padding 0.3s ease;
+    max-height: 60px;
+    overflow: hidden;
+}
+
+.top-promo-bar.is-closed {
+    max-height: 0 !important;
+    opacity: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    border-bottom: none !important;
+    pointer-events: none;
+}
+
+.promo-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.45rem 1.5rem;
+    gap: 1rem;
+}
+
+.promo-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.promo-badge-pill {
+    background: linear-gradient(135deg, #DCA842 0%, #F5C76D 50%, #B8860B 100%);
+    color: #1E110A;
+    font-weight: 800;
+    font-size: 0.68rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 0.2rem 0.65rem;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 8px rgba(220, 168, 66, 0.4);
+    animation: goldShimmer 3s infinite ease-in-out;
+}
+
+@keyframes goldShimmer {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.2) drop-shadow(0 0 6px rgba(220,168,66,0.6)); }
+}
+
+.promo-text {
+    color: rgba(250, 246, 240, 0.92);
+    font-weight: 400;
+}
+
+.promo-text strong {
+    color: #F5C76D;
+    font-weight: 700;
+}
+
+.promo-right {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-shrink: 0;
+}
+
+.promo-cta-btn {
+    background: linear-gradient(135deg, #DCA842 0%, #C4912E 100%);
+    color: #1E110A !important;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 2px 10px rgba(220, 168, 66, 0.3);
+}
+
+.promo-cta-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(220, 168, 66, 0.5);
+    color: #1E110A !important;
+}
+
+.promo-close-btn {
+    background: transparent;
+    border: none;
+    color: rgba(250, 246, 240, 0.6);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.promo-close-btn:hover {
+    color: #FAF6F0;
+    transform: scale(1.15);
+}
+
+#navbar.has-promo {
+    padding: 0;
+}
+
+#navbar.has-promo .container {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .promo-bar-inner {
+        padding: 0.35rem 0.8rem;
+        font-size: 0.75rem;
+    }
+    .promo-text {
+        font-size: 0.72rem;
+    }
+    .promo-cta-btn {
+        padding: 0.25rem 0.65rem;
+        font-size: 0.68rem;
+    }
+}
+
+/* Front Page Special Offer Hero Badge */
+.hero-offer-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(220, 168, 66, 0.18) 0%, rgba(200, 62, 62, 0.12) 100%);
+    border: 1.5px solid rgba(220, 168, 66, 0.45);
+    color: #1E110A;
+    padding: 0.45rem 1.1rem;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(220, 168, 66, 0.15);
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(8px);
+}
+
+.hero-offer-tag .pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: #C83E3E;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(200, 62, 62, 0.7);
+    animation: pulseRed 1.8s infinite;
+}
+
+@keyframes pulseRed {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(200, 62, 62, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(200, 62, 62, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(200, 62, 62, 0); }
+}
+
+/* Dedicated Special Offer Section (Front Page) */
+.offer-showcase-section {
+    padding: 5rem 0;
+    position: relative;
+    background: radial-gradient(circle at 15% 30%, rgba(220, 168, 66, 0.1) 0%, transparent 60%),
+                radial-gradient(circle at 85% 70%, rgba(231, 111, 81, 0.08) 0%, transparent 50%),
+                var(--bg-dark);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+    overflow: hidden;
+}
+
+.offer-feature-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(250, 246, 240, 0.9) 100%);
+    border: 1.5px solid rgba(220, 168, 66, 0.35);
+    border-radius: 24px;
+    padding: 3.5rem 3rem;
+    box-shadow: 0 20px 50px rgba(30, 17, 10, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+    position: relative;
+    overflow: hidden;
+}
+
+.offer-feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(220, 168, 66, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.offer-header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #1E110A 0%, #311c10 100%);
+    color: #F5C76D;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 15px rgba(30, 17, 10, 0.15);
+}
+
+.offer-title {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--primary);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+}
+
+.offer-title .highlight-gold {
+    color: #B8860B;
+    background: linear-gradient(135deg, #B8860B 0%, #DCA842 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.offer-desc {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 720px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+}
+
+/* 10% Course Comparison Grid */
+.offer-courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.offer-course-item {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(220, 168, 66, 0.25);
+    border-radius: 16px;
+    padding: 1.75rem 1.5rem;
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 20px rgba(30, 17, 10, 0.03);
+}
+
+.offer-course-item:hover {
+    transform: translateY(-6px);
+    border-color: var(--secondary);
+    box-shadow: 0 12px 30px rgba(220, 168, 66, 0.18);
+}
+
+.offer-course-badge {
+    position: absolute;
+    top: -10px;
+    right: 15px;
+    background: linear-gradient(135deg, #C83E3E 0%, #E76F51 100%);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0.25rem 0.65rem;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 10px rgba(200, 62, 62, 0.35);
+}
+
+.offer-course-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.4rem;
+}
+
+.offer-course-duration {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.offer-pricing-box {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px dashed rgba(30, 17, 10, 0.1);
+}
+
+.original-price-del {
+    font-size: 0.85rem;
+    color: #8C7B70;
+    text-decoration: line-through;
+    margin-bottom: 2px;
+}
+
+.discounted-price-val {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+}
+
+.save-pill {
+    display: inline-block;
+    background: rgba(45, 114, 82, 0.12);
+    color: var(--leaf-green);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    margin-top: 0.35rem;
+}
+
+/* Offer Perks Row */
+.offer-perks-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid rgba(30, 17, 10, 0.08);
+    border-bottom: 1px solid rgba(30, 17, 10, 0.08);
+    margin-bottom: 2.5rem;
+}
+
+.offer-perk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: var(--text-main);
+}
+
+.offer-perk-item i {
+    color: var(--secondary);
+    font-size: 1.1rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+/* Course Cards Enhanced Pricing on courses.html & index.html */
+.course-card .pricing-zone {
+    margin: 1.2rem 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.course-card .original-price-strike {
+    font-size: 0.9rem;
+    color: #8C7B70;
+    text-decoration: line-through;
+    font-weight: 500;
+}
+
+.course-card .discounted-price-highlight {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+    margin: 2px 0;
+}
+
+.course-card .offer-saving-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(220, 168, 66, 0.16);
+    color: #8A6417;
+    border: 1px solid rgba(220, 168, 66, 0.35);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 20px;
+    width: fit-content;
+    margin-top: 4px;
+}
+
+.course-discount-ribbon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(135deg, #C83E3E 0%, #DCA842 100%);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.25rem 0.65rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(200, 62, 62, 0.25);
+    z-index: 2;
+}
+
+/* Alert banner for courses page */
+.courses-offer-alert {
+    background: linear-gradient(135deg, #FAF6F0 0%, #F5ECE1 100%);
+    border: 1.5px solid rgba(220, 168, 66, 0.4);
+    border-radius: 16px;
+    padding: 1.25rem 2rem;
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    box-shadow: 0 8px 25px rgba(220, 168, 66, 0.12);
+}
+
+.courses-offer-alert .alert-content {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex: 1;
+    min-width: 280px;
+}
+
+.courses-offer-alert .alert-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #DCA842 0%, #B8860B 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(220, 168, 66, 0.35);
+}
+
+.courses-offer-alert h4 {
+    font-size: 1.05rem;
+    color: var(--primary);
+    margin-bottom: 2px;
+}
+
+.courses-offer-alert p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 0;
+}

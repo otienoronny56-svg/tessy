@@ -79,7 +79,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="style.css?v=1784379713671">
+    <link rel="stylesheet" href="style.css?v=offer10">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
@@ -157,7 +157,19 @@
     <div class="scroll-progress" id="progress"></div>
 
     <!-- Navigation -->
-    <nav id="navbar">
+    <nav id="navbar" class="has-promo">
+        <div class="top-promo-bar" id="promoBar">
+            <div class="container promo-bar-inner">
+                <div class="promo-left">
+                    <span class="promo-badge-pill"><i class="fas fa-tag"></i> 10% OFF</span>
+                    <span class="promo-text">Limited Intake Special: Enjoy <strong>10% Tuition Discount</strong> on all barista & coffee courses!</span>
+                </div>
+                <div class="promo-right">
+                    <a href="contact.html?offer=10off" class="promo-cta-btn">Claim Offer <i class="fas fa-arrow-right"></i></a>
+                    <button class="promo-close-btn" id="closePromo" aria-label="Close Announcement">&times;</button>
+                </div>
+            </div>
+        </div>
         <div class="container">
             <a href="index.html" class="logo-container">
                 <img src="new logo.jpeg" alt="Aurevia Coffee Institute Logo">
@@ -196,8 +208,21 @@
     <!-- Courses Section -->
     <section class="section-padding">
         <div class="container">
+            <!-- 10% Offer Alert Banner -->
+            <div class="courses-offer-alert reveal-up">
+                <div class="alert-content">
+                    <div class="alert-icon"><i class="fas fa-percentage"></i></div>
+                    <div>
+                        <h4>Special 10% Intake Discount Active</h4>
+                        <p>All tuition fees below reflect your active 10% discount for the upcoming cohort. Includes practical 1-on-1 machine training, barista kit, and SCA certification.</p>
+                    </div>
+                </div>
+                <a href="contact.html?offer=10off" class="promo-cta-btn" style="padding: 0.65rem 1.4rem; font-size: 0.85rem;">Lock In Your 10% Off <i class="fas fa-arrow-right"></i></a>
+            </div>
+
             <div class="courses-grid" id="courses-grid-container">
-                <div class="course-card glass reveal-scale" style="transition-delay: 0.1s;">
+                <div class="course-card glass reveal-scale" style="transition-delay: 0.1s; position: relative;">
+                    <span class="course-discount-ribbon">10% OFF</span>
                     <div class="course-icon"><i class="fas fa-seedling"></i></div>
                     <div class="course-meta">
                         <span class="meta-badge">1 Week</span>
@@ -205,11 +230,16 @@
                     </div>
                     <h3>SCA Foundation Level</h3>
                     <p>Learn the fundamentals of specialty coffee, espresso preparation, milk steaming, customer service, and sensory basics.</p>
-                    <div class="course-price">KES 32,500</div>
-                    <a href="contact.html" class="btn">Enroll Now</a>
+                    <div class="pricing-zone">
+                        <span class="original-price-strike">KES 32,500</span>
+                        <span class="discounted-price-highlight">KES 29,250</span>
+                        <span class="offer-saving-badge"><i class="fas fa-check"></i> Save KES 3,250 (10% Off)</span>
+                    </div>
+                    <a href="contact.html?course=foundation" class="btn">Enroll Now</a>
                 </div>
 
-                <div class="course-card glass reveal-scale" style="transition-delay: 0.2s;">
+                <div class="course-card glass reveal-scale" style="transition-delay: 0.2s; position: relative;">
+                    <span class="course-discount-ribbon">10% OFF</span>
                     <div class="course-icon"><i class="fas fa-coffee"></i></div>
                     <div class="course-meta">
                         <span class="meta-badge">2 Weeks</span>
@@ -217,11 +247,16 @@
                     </div>
                     <h3>SCA Intermediate Level</h3>
                     <p>Build advanced skills in espresso extraction, brewing methods, sensory analysis, coffee processing, and equipment calibration.</p>
-                    <div class="course-price">KES 58,500</div>
-                    <a href="contact.html" class="btn">Enroll Now</a>
+                    <div class="pricing-zone">
+                        <span class="original-price-strike">KES 58,500</span>
+                        <span class="discounted-price-highlight">KES 52,650</span>
+                        <span class="offer-saving-badge"><i class="fas fa-check"></i> Save KES 5,850 (10% Off)</span>
+                    </div>
+                    <a href="contact.html?course=intermediate" class="btn">Enroll Now</a>
                 </div>
 
-                <div class="course-card glass reveal-scale" style="transition-delay: 0.3s;">
+                <div class="course-card glass reveal-scale" style="transition-delay: 0.3s; position: relative;">
+                    <span class="course-discount-ribbon">10% OFF</span>
                     <div class="course-icon"><i class="fas fa-fire"></i></div>
                     <div class="course-meta">
                         <span class="meta-badge">5 Weeks</span>
@@ -229,11 +264,16 @@
                     </div>
                     <h3>SCA Professional Level</h3>
                     <p>Master coffee quality evaluation, advanced sensory skills, roasting fundamentals, coffee business management, and competition preparation.</p>
-                    <div class="course-price">KES 71,500</div>
-                    <a href="contact.html" class="btn">Enroll Now</a>
+                    <div class="pricing-zone">
+                        <span class="original-price-strike">KES 71,500</span>
+                        <span class="discounted-price-highlight">KES 64,350</span>
+                        <span class="offer-saving-badge"><i class="fas fa-check"></i> Save KES 7,150 (10% Off)</span>
+                    </div>
+                    <a href="contact.html?course=professional" class="btn">Enroll Now</a>
                 </div>
 
-                <div class="course-card glass reveal-scale" style="transition-delay: 0.4s;">
+                <div class="course-card glass reveal-scale" style="transition-delay: 0.4s; position: relative;">
+                    <span class="course-discount-ribbon">10% OFF</span>
                     <div class="course-icon"><i class="fas fa-leaf"></i></div>
                     <div class="course-meta">
                         <span class="meta-badge">5 Weeks</span>
@@ -241,8 +281,12 @@
                     </div>
                     <h3>Local Coffee Professional Program</h3>
                     <p>Farm-to-Cup Certificate Course covering coffee farming, processing, roasting fundamentals, brewing & espresso skills, and business management.</p>
-                    <div class="course-price">KES 60,000</div>
-                    <a href="contact.html" class="btn">Enroll Now</a>
+                    <div class="pricing-zone">
+                        <span class="original-price-strike">KES 60,000</span>
+                        <span class="discounted-price-highlight">KES 54,000</span>
+                        <span class="offer-saving-badge"><i class="fas fa-check"></i> Save KES 6,000 (10% Off)</span>
+                    </div>
+                    <a href="contact.html?course=local" class="btn">Enroll Now</a>
                 </div>
             </div>
         </div>
@@ -519,8 +563,25 @@
                             
                             const delay = (0.1 + index * 0.2).toFixed(1);
                             
+                            const numPrice = parseFloat(price.toString().replace(/[^0-9.]/g, ''));
+                            let priceHtml = '';
+                            if (!isNaN(numPrice) && numPrice > 0) {
+                                const discounted = Math.round(numPrice * 0.90);
+                                const savings = numPrice - discounted;
+                                priceHtml = `
+                                    <div class="pricing-zone" style="margin: 1.2rem 0;">
+                                        <span class="original-price-strike">KES ${numPrice.toLocaleString()}</span>
+                                        <span class="discounted-price-highlight" style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">KES ${discounted.toLocaleString()}</span>
+                                        <span class="offer-saving-badge"><i class="fas fa-check"></i> Save KES ${savings.toLocaleString()} (10% Off)</span>
+                                    </div>
+                                `;
+                            } else {
+                                priceHtml = `<div class="course-price" style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin: 1.5rem 0;">KES ${price}</div>`;
+                            }
+                            
                             html += `
-                                <div class="course-card glass reveal-scale" style="transition-delay: ${delay}s; padding: ${post.cover_image ? '0 0 2.5rem 0' : '2.5rem'}; overflow: hidden; display: flex; flex-direction: column;">
+                                <div class="course-card glass reveal-scale" style="transition-delay: ${delay}s; padding: ${post.cover_image ? '0 0 2.5rem 0' : '2.5rem'}; overflow: hidden; display: flex; flex-direction: column; position: relative;">
+                                    <span class="course-discount-ribbon">10% OFF</span>
                                     ${post.cover_image ? 
                                         `<div style="height: 200px; width: 100%; background: url('${post.cover_image}') no-repeat center center/cover; margin-bottom: 2rem; border-bottom: 1px solid var(--glass-border);"></div>
                                          <div style="padding: 0 2.5rem; display: flex; flex-direction: column; flex: 1;">` : 
@@ -533,7 +594,7 @@
                                         </div>
                                         <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">${post.headline}</h3>
                                         <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; flex: 1;">${desc}</p>
-                                        <div class="course-price" style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin: 1.5rem 0;">KES ${price}</div>
+                                        ${priceHtml}
                                         <a href="contact.html" class="btn" style="margin-top: auto; width: 100%; text-align: center;">Enroll Now</a>
                                     </div>
                                 </div>

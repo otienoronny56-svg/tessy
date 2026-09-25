@@ -58,7 +58,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="style.css?v=1784379713671">
+    <link rel="stylesheet" href="style.css?v=offer10">
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -183,7 +183,19 @@
     <div class="scroll-progress" id="progress"></div>
 
     <!-- Navigation -->
-    <nav id="navbar">
+    <nav id="navbar" class="has-promo">
+        <div class="top-promo-bar" id="promoBar">
+            <div class="container promo-bar-inner">
+                <div class="promo-left">
+                    <span class="promo-badge-pill"><i class="fas fa-tag"></i> 10% OFF</span>
+                    <span class="promo-text">Limited Intake Special: Enjoy <strong>10% Tuition Discount</strong> on all barista & coffee certification courses!</span>
+                </div>
+                <div class="promo-right">
+                    <a href="#offer" class="promo-cta-btn">Claim 10% Off <i class="fas fa-arrow-right"></i></a>
+                    <button class="promo-close-btn" id="closePromo" aria-label="Close Announcement">&times;</button>
+                </div>
+            </div>
+        </div>
         <div class="container">
             <a href="index.html" class="logo-container">
                 <img src="new logo.jpeg" alt="Aurevia Coffee Institute Logo">
@@ -217,6 +229,7 @@
         <div class="container" style="position: relative; z-index: 1;">
             <div class="hero-content reveal-up active">
                 <div class="badge-container">
+                    <span class="badge promo-badge" style="background: linear-gradient(135deg, #C83E3E 0%, #DCA842 100%); color: #fff !important; border: none; box-shadow: 0 4px 15px rgba(200,62,62,0.3);"><i class="fas fa-percent"></i> 10% Off Upcoming Intake</span>
                     <span class="badge">Champion Instructors</span>
                     <span class="badge">SCA Certified</span>
                     <span class="badge gold">World-Class Lab</span>
@@ -225,7 +238,8 @@
                 <h1>Master the Art <br> of the Bean</h1>
                 <p>Learn from a team of <strong>champion barista instructors, certified SCA trainers, and elite Q-graders</strong>. Transform your passion into professional coffee mastery at East Africa's premier coffee academy.</p>
                 <div class="hero-btns">
-                    <a href="courses.html" class="btn">Explore Courses</a>
+                    <a href="#offer" class="btn">Claim 10% Discount</a>
+                    <a href="courses.html" class="btn" style="background: transparent; border: 1.5px solid var(--primary); color: var(--primary); margin-left: 0.8rem;">Explore Courses</a>
                 </div>
             </div>
         </div>
@@ -385,6 +399,102 @@
         </div>
     </section>
 
+    <!-- Dedicated 10% Intake Offer Showcase Section -->
+    <section class="offer-showcase-section" id="offer">
+        <div class="container">
+            <div class="offer-feature-card reveal-up">
+                <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                    <div class="offer-header-badge">
+                        <i class="fas fa-fire"></i> Limited Intake Special &bull; 10% Discount
+                    </div>
+                    <h2 class="offer-title">
+                        Elevate Your Skills With <span class="highlight-gold">10% OFF</span> All Courses
+                    </h2>
+                    <p class="offer-desc">
+                        Kickstart your career in specialty coffee under 2x Kenya National Barista Champion Esther Ochieng. Enroll in our upcoming cohort to lock in 10% tuition savings across all certified training levels.
+                    </p>
+                </div>
+
+                <!-- Course Comparison Grid -->
+                <div class="offer-courses-grid">
+                    <div class="offer-course-item">
+                        <span class="offer-course-badge">10% OFF</span>
+                        <div class="offer-course-duration"><i class="far fa-clock"></i> 1 Week &bull; SCA Certified</div>
+                        <h4 class="offer-course-title">SCA Foundation Level</h4>
+                        <div class="offer-pricing-box">
+                            <div class="original-price-del">KES 32,500</div>
+                            <div class="discounted-price-val">KES 29,250</div>
+                            <span class="save-pill">Save KES 3,250</span>
+                        </div>
+                    </div>
+
+                    <div class="offer-course-item">
+                        <span class="offer-course-badge">10% OFF</span>
+                        <div class="offer-course-duration"><i class="far fa-clock"></i> 2 Weeks &bull; SCA Certified</div>
+                        <h4 class="offer-course-title">SCA Intermediate Level</h4>
+                        <div class="offer-pricing-box">
+                            <div class="original-price-del">KES 58,500</div>
+                            <div class="discounted-price-val">KES 52,650</div>
+                            <span class="save-pill">Save KES 5,850</span>
+                        </div>
+                    </div>
+
+                    <div class="offer-course-item">
+                        <span class="offer-course-badge">10% OFF</span>
+                        <div class="offer-course-duration"><i class="far fa-clock"></i> 5 Weeks &bull; SCA Certified</div>
+                        <h4 class="offer-course-title">SCA Professional Level</h4>
+                        <div class="offer-pricing-box">
+                            <div class="original-price-del">KES 71,500</div>
+                            <div class="discounted-price-val">KES 64,350</div>
+                            <span class="save-pill">Save KES 7,150</span>
+                        </div>
+                    </div>
+
+                    <div class="offer-course-item">
+                        <span class="offer-course-badge">10% OFF</span>
+                        <div class="offer-course-duration"><i class="far fa-clock"></i> 5 Weeks &bull; Farm-to-Cup</div>
+                        <h4 class="offer-course-title">Local Coffee Professional</h4>
+                        <div class="offer-pricing-box">
+                            <div class="original-price-del">KES 60,000</div>
+                            <div class="discounted-price-val">KES 54,000</div>
+                            <span class="save-pill">Save KES 6,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer Perks Row -->
+                <div class="offer-perks-row">
+                    <div class="offer-perk-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span><strong>1-on-1 Workstations:</strong> Direct training on commercial La Marzocco & Mahlkönig machines</span>
+                    </div>
+                    <div class="offer-perk-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span><strong>Complete Student Kit:</strong> Branded barista apron & 150-page academy manual</span>
+                    </div>
+                    <div class="offer-perk-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span><strong>Globally Recognized:</strong> SCA curriculum & credentials for worldwide career mobility</span>
+                    </div>
+                    <div class="offer-perk-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span><strong>Internship Pathways:</strong> Direct placement assistance in top Nairobi cafes & hotels</span>
+                    </div>
+                </div>
+
+                <!-- CTA Actions -->
+                <div style="display: flex; justify-content: center; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+                    <a href="contact.html?offer=10off" class="btn" style="padding: 1rem 2.5rem; font-size: 1rem; box-shadow: 0 10px 25px rgba(220,168,66,0.35);">
+                        Claim 10% Discount & Enroll
+                    </a>
+                    <a href="https://wa.me/254725446295?text=Hello!%20I%20would%20like%20to%20claim%20the%2010%25%20course%20discount%20for%20the%20upcoming%20intake." target="_blank" rel="noopener noreferrer" class="btn" style="background: transparent; border: 1.5px solid var(--primary); color: var(--primary); padding: 1rem 2rem; font-size: 1rem; display: inline-flex; align-items: center; gap: 8px;">
+                        <i class="fab fa-whatsapp" style="color: #25D366; font-size: 1.2rem;"></i> Inquire on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Courses Teaser Section -->
     <section class="section-padding" id="courses">
         <div class="container">
@@ -397,28 +507,56 @@
             </div>
 
             <div class="courses-grid">
-                <div class="course-card glass reveal-scale" style="transition-delay: 0.1s;">
+                <div class="course-card glass reveal-scale" style="transition-delay: 0.1s; position: relative;">
+                    <span class="course-discount-ribbon">10% OFF</span>
                     <div class="course-icon"><i class="fas fa-seedling"></i></div>
                     <h3>SCA Foundation Level</h3>
                     <p>Learn the fundamentals of specialty coffee, espresso preparation, milk steaming, customer service, and sensory basics.</p>
+                    <div class="pricing-zone">
+                        <span class="original-price-strike">KES 32,500</span>
+                        <span class="discounted-price-highlight">KES 29,250</span>
+                        <span class="offer-saving-badge"><i class="fas fa-check"></i> Save KES 3,250 (10% Off)</span>
+                    </div>
+                    <a href="contact.html?course=foundation" class="btn" style="margin-top: 1rem; width: 100%; text-align: center;">Enroll Now</a>
                 </div>
 
-                <div class="course-card glass reveal-scale" style="transition-delay: 0.2s;">
+                <div class="course-card glass reveal-scale" style="transition-delay: 0.2s; position: relative;">
+                    <span class="course-discount-ribbon">10% OFF</span>
                     <div class="course-icon"><i class="fas fa-coffee"></i></div>
                     <h3>SCA Intermediate Level</h3>
                     <p>Build advanced skills in espresso extraction, brewing methods, sensory analysis, coffee processing, and equipment calibration.</p>
+                    <div class="pricing-zone">
+                        <span class="original-price-strike">KES 58,500</span>
+                        <span class="discounted-price-highlight">KES 52,650</span>
+                        <span class="offer-saving-badge"><i class="fas fa-check"></i> Save KES 5,850 (10% Off)</span>
+                    </div>
+                    <a href="contact.html?course=intermediate" class="btn" style="margin-top: 1rem; width: 100%; text-align: center;">Enroll Now</a>
                 </div>
 
-                <div class="course-card glass reveal-scale" style="transition-delay: 0.3s;">
+                <div class="course-card glass reveal-scale" style="transition-delay: 0.3s; position: relative;">
+                    <span class="course-discount-ribbon">10% OFF</span>
                     <div class="course-icon"><i class="fas fa-fire"></i></div>
                     <h3>SCA Professional Level</h3>
                     <p>Master coffee quality evaluation, advanced sensory skills, roasting fundamentals, coffee business management, and competition preparation.</p>
+                    <div class="pricing-zone">
+                        <span class="original-price-strike">KES 71,500</span>
+                        <span class="discounted-price-highlight">KES 64,350</span>
+                        <span class="offer-saving-badge"><i class="fas fa-check"></i> Save KES 7,150 (10% Off)</span>
+                    </div>
+                    <a href="contact.html?course=professional" class="btn" style="margin-top: 1rem; width: 100%; text-align: center;">Enroll Now</a>
                 </div>
 
-                <div class="course-card glass reveal-scale" style="transition-delay: 0.4s;">
+                <div class="course-card glass reveal-scale" style="transition-delay: 0.4s; position: relative;">
+                    <span class="course-discount-ribbon">10% OFF</span>
                     <div class="course-icon"><i class="fas fa-leaf"></i></div>
                     <h3>Local Coffee Professional Program</h3>
                     <p>Farm-to-Cup Certificate Course covering coffee farming, processing, roasting fundamentals, brewing & espresso skills, and business management.</p>
+                    <div class="pricing-zone">
+                        <span class="original-price-strike">KES 60,000</span>
+                        <span class="discounted-price-highlight">KES 54,000</span>
+                        <span class="offer-saving-badge"><i class="fas fa-check"></i> Save KES 6,000 (10% Off)</span>
+                    </div>
+                    <a href="contact.html?course=local" class="btn" style="margin-top: 1rem; width: 100%; text-align: center;">Enroll Now</a>
                 </div>
             </div>
         </div>
