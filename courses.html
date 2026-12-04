@@ -27,53 +27,89 @@
     <meta name="twitter:description" content="Explore our professional coffee curricula structure. Master espresso extraction, roasting curves, and sensory evaluation.">
     <meta name="twitter:image" content="https://aureviacoffeeinstitute.co.ke/assets/latte_art_pro.png">
 
-    <!-- Course Schema Markup (JSON-LD) -->
+    <!-- Course & FAQPage Rich Results Schema Markup (JSON-LD) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ItemList",
-      "itemListElement": [
+      "@graph": [
         {
-          "@type": "ListItem",
-          "position": 1,
-          "item": {
-            "@type": "Course",
-            "name": "Barista Foundations",
-            "description": "Master espresso extraction, milk texturing, and latte art foundations with expert baristas.",
-            "provider": {
-              "@type": "Organization",
-              "name": "Aurevia Coffee Institute",
-              "sameAs": "https://aureviacoffeeinstitute.co.ke"
+          "@type": "ItemList",
+          "name": "Aurevia Coffee Institute Certification Courses",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "Course",
+                "name": "SCA Foundation Level Barista Course",
+                "description": "1-week practical barista certification in Nairobi covering specialty coffee fundamentals, espresso extraction, milk steaming, latte art basics, and customer service.",
+                "provider": { "@type": "EducationalOrganization", "name": "Aurevia Coffee Institute", "sameAs": "https://aureviacoffeeinstitute.co.ke/" },
+                "offers": { "@type": "Offer", "category": "Paid", "price": "32500", "priceCurrency": "KES", "availability": "https://schema.org/InStock", "url": "https://aureviacoffeeinstitute.co.ke/contact.html?course=foundation" },
+                "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "onsite", "courseWorkload": "P1W", "location": { "@type": "Place", "name": "Aurevia Coffee Institute — Purvi House, Westlands, Nairobi" } }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "Course",
+                "name": "SCA Intermediate Level Barista & Brewing Course",
+                "description": "2-week intensive training in espresso calibration, TDS yield analysis, manual pour-over brewing methods, sensory evaluation, and commercial grinder calibration.",
+                "provider": { "@type": "EducationalOrganization", "name": "Aurevia Coffee Institute", "sameAs": "https://aureviacoffeeinstitute.co.ke/" },
+                "offers": { "@type": "Offer", "category": "Paid", "price": "58500", "priceCurrency": "KES", "availability": "https://schema.org/InStock", "url": "https://aureviacoffeeinstitute.co.ke/contact.html?course=intermediate" },
+                "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "onsite", "courseWorkload": "P2W", "location": { "@type": "Place", "name": "Aurevia Coffee Institute — Purvi House, Westlands, Nairobi" } }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "Course",
+                "name": "SCA Professional Level Mastery Course",
+                "description": "5-week advanced specialty coffee program covering Q-Grader sensory protocols, coffee roasting science, cafe business management, and national barista competition preparation.",
+                "provider": { "@type": "EducationalOrganization", "name": "Aurevia Coffee Institute", "sameAs": "https://aureviacoffeeinstitute.co.ke/" },
+                "offers": { "@type": "Offer", "category": "Paid", "price": "71500", "priceCurrency": "KES", "availability": "https://schema.org/InStock", "url": "https://aureviacoffeeinstitute.co.ke/contact.html?course=professional" },
+                "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "onsite", "courseWorkload": "P5W", "location": { "@type": "Place", "name": "Aurevia Coffee Institute — Purvi House, Westlands, Nairobi" } }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "Course",
+                "name": "Local Coffee Professional Program (Farm-to-Cup)",
+                "description": "5-week comprehensive Kenyan Farm-to-Cup certificate covering coffee farming, wet/dry processing, green grading, sample roasting, espresso & pour-over skills, and coffee entrepreneurship.",
+                "provider": { "@type": "EducationalOrganization", "name": "Aurevia Coffee Institute", "sameAs": "https://aureviacoffeeinstitute.co.ke/" },
+                "offers": { "@type": "Offer", "category": "Paid", "price": "60000", "priceCurrency": "KES", "availability": "https://schema.org/InStock", "url": "https://aureviacoffeeinstitute.co.ke/contact.html?course=local" },
+                "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "onsite", "courseWorkload": "P5W", "location": { "@type": "Place", "name": "Aurevia Coffee Institute — Purvi House, Westlands, Nairobi" } }
+              }
             }
-          }
+          ]
         },
         {
-          "@type": "ListItem",
-          "position": 2,
-          "item": {
-            "@type": "Course",
-            "name": "Roasting Science",
-            "description": "Master thermodynamic roasting curves, chemical changes, and sensory analysis.",
-            "provider": {
-              "@type": "Organization",
-              "name": "Aurevia Coffee Institute",
-              "sameAs": "https://aureviacoffeeinstitute.co.ke"
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do I need prior experience to join Aurevia Coffee Institute?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No prior experience is necessary for our SCA Foundation Level course. We welcome beginners, coffee enthusiasts, and career-switchers." }
+            },
+            {
+              "@type": "Question",
+              "name": "What kind of barista certification do I receive?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Upon completion, you receive an official certificate from Aurevia Coffee Institute signed by 2x Kenya National Barista Champion Esther Ochieng, aligned with global Specialty Coffee Association (SCA) standards." }
+            },
+            {
+              "@type": "Question",
+              "name": "Are the barista classes practical or theoretical?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Training is 80%+ hands-on practical. Students train 1-on-1 on commercial La Marzocco espresso machines, Mahlkönig grinders, and in our sensory and roasting labs in Westlands, Nairobi." }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I visit the coffee academy in Westlands before enrolling?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes! Prospective students can book a free tour of our Barista Lab at Purvi House, Westlands, Nairobi via +254 725 446 295 to inspect the equipment and meet the instructors." }
             }
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "item": {
-            "@type": "Course",
-            "name": "Sensory Skills & Cupping",
-            "description": "Train your olfactory senses to identify standard coffee taints, positive organic acids, and SCA protocols.",
-            "provider": {
-              "@type": "Organization",
-              "name": "Aurevia Coffee Institute",
-              "sameAs": "https://aureviacoffeeinstitute.co.ke"
-            }
-          }
+          ]
         }
       ]
     }
@@ -508,7 +544,7 @@
         </div>
     </footer>
 
-    <script src="script.js?v=1796410043382"></script>
+    <script src="script.js?v=1796414294364"></script>
     <script>
         document.addEventListener('DOMContentLoaded', loadDynamicCourses);
 

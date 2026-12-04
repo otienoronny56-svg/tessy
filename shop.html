@@ -220,7 +220,7 @@
         </div>
     </footer>
 
-    <script src="script.js?v=1796410043382"></script>
+    <script src="script.js?v=1796414294364"></script>
     <script>
         let allProducts = [];
         let cart = JSON.parse(localStorage.getItem('nic_cart')) || [];
@@ -271,6 +271,13 @@
                     const id = btn.dataset.id;
                     const p = allProducts.find(x => x.id == id);
                     cart.push({ name: p.item_label, price: p.cost_kes, img: p.visual_asset });
+                    if (typeof window.gtag === 'function') {
+                        window.gtag('event', 'add_to_cart', {
+                            currency: 'KES',
+                            value: Number(p.cost_kes) || 0,
+                            items: [{ item_id: String(p.id), item_name: p.item_label, item_category: p.bean_type, price: Number(p.cost_kes) || 0, quantity: 1 }]
+                        });
+                    }
                     saveCart();
                     updateCartUI();
                     document.getElementById('cart-flyout').classList.add('active');
@@ -358,6 +365,10 @@
 
             const whatsappNumber = "254725446295";
             const waUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', 'shop_whatsapp_order', { currency: 'KES', value: total, items_count: cart.length });
+                window.gtag('event', 'purchase', { transaction_id: 'WA_' + Date.now(), currency: 'KES', value: total });
+            }
             window.open(waUrl, '_blank');
         };
     </script>

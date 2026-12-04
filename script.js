@@ -116,13 +116,27 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Form submission mock
+    // Form submission handler + GA4 enroll_form_submit / qualify_lead conversion
     const form = document.getElementById('enroll-form');
     if (form) {
         form.addEventListener('submit', (e) => {
             e.preventDefault();
             const btn = form.querySelector('button');
             const originalText = btn.innerText;
+            const selEl = form.querySelector('select');
+            const selectedCourse = (selEl && selEl.value) ? selEl.value : 'general_inquiry';
+
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', 'enroll_form_submit', {
+                    course_selected: selectedCourse,
+                    page_path: window.location.pathname
+                });
+                window.gtag('event', 'qualify_lead', {
+                    method: 'enroll_form',
+                    course_selected: selectedCourse,
+                    page_path: window.location.pathname
+                });
+            }
             
             btn.innerText = 'Sending Request...';
             btn.style.opacity = '0.7';
@@ -455,4 +469,55 @@ document.addEventListener('DOMContentLoaded', () => {
 
         window.addEventListener('resize', () => smartGrids.forEach(balanceGrid));
     }
+
+    // =========================================================
+    // 3. GA4 CONVERSION & ENGAGEMENT TELEMETRY (Event Delegation)
+    // Tracks WhatsApp leads, phone/email clicks, social & course CTAs
+    // =========================================================
+    document.addEventListener('click', (e) => {
+        if (typeof window.gtag !== 'function') return;
+        const link = e.target.closest('a');
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        const label = (link.textContent || link.getAttribute('aria-label') || 'link').trim().slice(0, 80);
+
+        if (href.includes('wa.me/')) {
+            // Skip developer credit link so only business leads count as conversions
+            if (href.includes('254745806488')) return;
+            const placement = link.classList.contains('whatsapp-float') ? 'floating_button'
+                : link.closest('footer') ? 'footer_social'
+                : link.closest('.smart-grid-filler') ? 'smart_bento_card'
+                : 'inline_cta';
+            window.gtag('event', 'whatsapp_lead', {
+                placement,
+                link_label: label,
+                page_path: window.location.pathname
+            });
+            window.gtag('event', 'qualify_lead', {
+                method: 'whatsapp',
+                placement,
+                page_path: window.location.pathname
+            });
+        } else if (href.startsWith('tel:')) {
+            window.gtag('event', 'qualify_lead', {
+                method: 'phone_call',
+                page_path: window.location.pathname
+            });
+        } else if (href.startsWith('mailto:')) {
+            window.gtag('event', 'contact_email_click', {
+                page_path: window.location.pathname
+            });
+        } else if (href.includes('instagram.com') || href.includes('facebook.com')) {
+            window.gtag('event', 'social_profile_click', {
+                platform: href.includes('instagram.com') ? 'instagram' : 'facebook',
+                page_path: window.location.pathname
+            });
+        } else if (href.includes('contact.html?course=')) {
+            const c = href.split('course=')[1] || 'unknown';
+            window.gtag('event', 'select_course_cta', {
+                course_slug: c,
+                page_path: window.location.pathname
+            });
+        }
+    });
 });
