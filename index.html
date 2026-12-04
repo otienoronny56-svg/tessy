@@ -58,7 +58,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="style.css?v=1796408907639">
+    <link rel="stylesheet" href="style.css?v=1796410043382">
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -373,15 +373,58 @@
         </div>
     </section>
 
-    <!-- Academy Preview -->
-    <section class="section-padding" style="background: var(--bg-dark);">
+    <!-- Academy Learning Lab Split Showcase -->
+    <section class="lab-showcase-section">
         <div class="container">
-            <div style="text-align: center; margin-bottom: 5rem;">
-                <span class="section-tag">The Academy</span>
-                <h2 class="section-title">A World-Class Learning Lab</h2>
-                <p style="max-width: 600px; margin: 0 auto; color: var(--text-muted);">From high-end La Marzocco machines to specialized sensory rooms, our facility is designed for professional growth.</p>
-                <br>
-                <a href="about.html#lab" class="read-more" style="justify-content: center;">Tour the Facility <i class="fas fa-arrow-right"></i></a>
+            <div class="lab-showcase-grid">
+                <div class="lab-showcase-copy reveal-left">
+                    <span class="lab-live-pill"><span class="pulse-dot"></span> WESTLANDS TRAINING CAMPUS</span>
+                    <h2 class="section-title" style="margin: 0.85rem 0 1rem;">A World-Class Learning Lab</h2>
+                    <p style="color: var(--text-muted); font-size: 0.98rem; line-height: 1.7; margin-bottom: 1.5rem;">
+                        Train 1-on-1 on commercial La Marzocco espresso bars, Mahlk&ouml;nig precision grinders, dedicated Q-Grader sensory tables, and sample drum roasters engineered for competition-level growth.
+                    </p>
+                    <div class="lab-telemetry-row">
+                        <div class="lab-spec-chip">
+                            <span class="spec-val">93.5&deg;C</span>
+                            <span class="spec-lbl">PID Thermal Lock</span>
+                        </div>
+                        <div class="lab-spec-chip">
+                            <span class="spec-val">9.0 Bar</span>
+                            <span class="spec-lbl">La Marzocco Lab</span>
+                        </div>
+                        <div class="lab-spec-chip">
+                            <span class="spec-val">1 : 1</span>
+                            <span class="spec-lbl">Machine Ratio</span>
+                        </div>
+                    </div>
+                    <div class="lab-cta-row">
+                        <a href="about.html" class="btn" style="padding: 0.85rem 1.8rem; font-size: 0.88rem;">Tour the Facility <i class="fas fa-arrow-right" style="margin-left: 6px; font-size: 0.78rem;"></i></a>
+                        <a href="https://www.instagram.com/aureviacoffeeinstitute?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="lab-ig-pill">
+                            <span class="ig-dot"><i class="fab fa-instagram"></i></span> Watch Lab Reels <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.7rem; opacity: 0.7;"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lab-visual-deck reveal-right">
+                    <div class="lab-photo-main">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/La_Marzocco_-_Espressobryggare_-_Espresso_machine_-_Ystad_2026.jpg/960px-La_Marzocco_-_Espressobryggare_-_Espresso_machine_-_Ystad_2026.jpg" alt="Commercial La Marzocco Espresso Station" loading="lazy">
+                        <div class="lab-photo-badge"><i class="fas fa-bolt"></i> Espresso Calibration Bay</div>
+                    </div>
+                    <div class="lab-photo-sub">
+                        <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=600&q=80" alt="Q-Grader Cupping Table" loading="lazy">
+                        <span>Sensory &amp; Cupping Room</span>
+                    </div>
+                    <div class="lab-dial-widget" aria-label="Live Extraction Telemetry">
+                        <svg viewBox="0 0 64 64" class="dial-ring-svg">
+                            <circle cx="32" cy="32" r="26" class="dial-track"></circle>
+                            <circle cx="32" cy="32" r="26" class="dial-progress"></circle>
+                        </svg>
+                        <div class="dial-meta">
+                            <strong>1:2.0</strong>
+                            <span>28s &bull; 20.1% EXT</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -389,12 +432,19 @@
     <!-- Courses Teaser Section -->
     <section class="section-padding" id="courses">
         <div class="container">
-            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 5rem;">
+            <div class="courses-header-bar">
                 <div>
                     <span class="section-tag">Our Programs</span>
                     <h2 class="section-title" style="margin-bottom: 0;">Professional Certification</h2>
                 </div>
-                <a href="courses.html" class="btn" style="padding: 1rem 2rem; font-size: 0.9rem;">View All Courses</a>
+                <div class="courses-header-right">
+                    <div class="courses-trust-pills">
+                        <span><i class="fas fa-certificate"></i> SCA Global</span>
+                        <span><i class="fas fa-mug-hot"></i> 100% Practical</span>
+                        <span><i class="fas fa-briefcase"></i> Job Placement</span>
+                    </div>
+                    <a href="courses.html" class="btn" style="padding: 0.9rem 1.8rem; font-size: 0.88rem; white-space: nowrap;">View All Courses</a>
+                </div>
             </div>
 
             <div class="courses-grid">
@@ -717,47 +767,63 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <img src="new logo.jpeg" alt="Logo" style="height: 50px; margin-bottom: 1.5rem; border-radius: 4px;">
-                    <p style="color: var(--text-muted); font-size: 0.9rem;">Elevating the Kenyan coffee experience through world-class education and competition-level training.</p>
+                    <a href="index.html" class="footer-brand-lockup">
+                        <img src="new logo.jpeg" alt="Aurevia Coffee Institute">
+                        <div class="footer-brand-title">
+                            <strong>AUREVIA COFFEE INSTITUTE</strong>
+                            <span>Westlands &bull; Nairobi</span>
+                        </div>
+                    </a>
+                    <p class="footer-tagline">East Africa's premier SCA-aligned coffee academy—champion-led barista mastery, sensory calibration &amp; roasting science.</p>
                     <div class="social-links-row">
-                        <a href="https://www.instagram.com/aureviacoffeeinstitute?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-icon-btn instagram" aria-label="Instagram" title="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.facebook.com/AureviaCoffeeInstitute" target="_blank" rel="noopener noreferrer" class="social-icon-btn facebook" aria-label="Facebook" title="Follow us on Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://wa.me/254725446295" target="_blank" rel="noopener noreferrer" class="social-icon-btn whatsapp" aria-label="WhatsApp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.instagram.com/aureviacoffeeinstitute?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-icon-btn instagram" aria-label="Instagram" title="Follow @aureviacoffeeinstitute on Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/AureviaCoffeeInstitute" target="_blank" rel="noopener noreferrer" class="social-icon-btn facebook" aria-label="Facebook" title="Follow Aurevia Coffee Institute on Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/254725446295" target="_blank" rel="noopener noreferrer" class="social-icon-btn whatsapp" aria-label="WhatsApp" title="Chat with Admissions on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://maps.app.goo.gl/Tb2RyAD3gx83Hr3aA" target="_blank" rel="noopener noreferrer" class="social-icon-btn maps" aria-label="Google Maps" title="Find Purvi House, Westlands"><i class="fas fa-location-dot"></i></a>
+                        <a href="https://www.instagram.com/aureviacoffeeinstitute?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-handle-chip"><i class="fab fa-instagram" style="color:#e6683c;"></i> @aureviacoffeeinstitute</a>
                     </div>
                 </div>
                 <div class="footer-col">
-                    <h4>Quick Links</h4>
+                    <h4>Academy</h4>
                     <ul class="footer-links">
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">Our Faculty</a></li>
-                        <li><a href="courses.html">All Courses</a></li>
+                        <li><a href="courses.html">Certifications</a></li>
+                        <li><a href="blog.html">Brew Journal</a></li>
+                        <li><a href="shop.html">Roastery Shop</a></li>
                         <li><a href="contact.html">Enroll Now</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h4>Contact</h4>
+                    <h4>Campus &amp; Direct</h4>
                     <ul class="footer-links">
                         <li><a href="https://maps.app.goo.gl/Tb2RyAD3gx83Hr3aA" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-marker-alt"></i> Purvi House, Westlands, Nairobi</a></li>
+                        <li><a href="tel:+254725446295"><i class="fas fa-phone"></i> +254 725 446 295</a></li>
                         <li><a href="mailto:info@nairobiinstituteofcoffee.co.ke"><i class="fas fa-envelope"></i> info@nairobiinstituteofcoffee.co.ke</a></li>
-                        <li><a href="tel:+254725446295"><i class="fas fa-phone"></i> +254 725 446295</a></li>
+                        <li><a href="https://wa.me/254725446295" target="_blank" rel="noopener noreferrer"><i class="far fa-clock"></i> Mon – Sat: 8:00 AM – 6:00 PM</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h4>Join the Brew</h4>
-                    <p style="color: var(--text-muted); font-size: 0.85rem;">Get weekly coffee tips and course updates.</p>
-                    <form class="newsletter-form">
-                        <input type="email" placeholder="Email Address">
-                        <button type="submit" class="btn-small">Join</button>
+                    <h4>Roastery Dispatch</h4>
+                    <p class="footer-tagline" style="margin-bottom:0.5rem !important;">Cohort dates, brew recipes &amp; fresh microlot drops.</p>
+                    <form class="newsletter-form" id="footer-newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn-small">Subscribe</button>
                     </form>
+                    <div class="footer-status-pill">
+                        <span class="status-dot"></span>
+                        <span>Upcoming Cohort Open &bull; 1-on-1 Lab</span>
+                    </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Aurevia Coffee Institute. Directed by Esther Ochieng. | <a href="https://wa.me/254745806488" target="_blank" rel="noopener noreferrer" class="developer-link">Designed & Engineered by Systems by Ronny</a></p>
+                <p>&copy; 2026 Aurevia Coffee Institute. Directed by Esther Ochieng.</p>
+                <p><a href="https://wa.me/254745806488" target="_blank" rel="noopener noreferrer" class="developer-link">Designed &amp; Engineered by Systems by Ronny</a></p>
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=1796410043382"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         (async () => {

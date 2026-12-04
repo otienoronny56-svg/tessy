@@ -27,7 +27,7 @@
     <meta name="twitter:description" content="Read weekly updates from our sensory lab and roasting facilities. Elevate your coffee vocabulary.">
     <meta name="twitter:image" content="https://aureviacoffeeinstitute.co.ke/assets/blog_v60.png">
 
-    <link rel="stylesheet" href="style.css?v=1796408878284">
+    <link rel="stylesheet" href="style.css?v=1796410043382">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
@@ -97,7 +97,7 @@
     <!-- Blog Grid -->
     <section class="section-padding">
         <div class="container">
-            <div class="blog-grid" id="blog-grid-container" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem;">
+            <div class="blog-grid journal-grid" id="blog-grid-container">
                 <!-- Skeletons -->
                 <div class="skeleton" style="height: 320px;"></div>
                 <div class="skeleton" style="height: 320px;"></div>
@@ -110,26 +110,63 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <img src="new logo.jpeg" alt="Logo" style="height: 50px; margin-bottom: 1.5rem; border-radius: 4px;">
-                    <p style="color: var(--text-muted);">Elevating the Kenyan coffee experience through world-class education.</p>
+                    <a href="index.html" class="footer-brand-lockup">
+                        <img src="new logo.jpeg" alt="Aurevia Coffee Institute">
+                        <div class="footer-brand-title">
+                            <strong>AUREVIA COFFEE INSTITUTE</strong>
+                            <span>Westlands &bull; Nairobi</span>
+                        </div>
+                    </a>
+                    <p class="footer-tagline">East Africa's premier SCA-aligned coffee academy—champion-led barista mastery, sensory calibration &amp; roasting science.</p>
+                    <div class="social-links-row">
+                        <a href="https://www.instagram.com/aureviacoffeeinstitute?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-icon-btn instagram" aria-label="Instagram" title="Follow @aureviacoffeeinstitute on Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/AureviaCoffeeInstitute" target="_blank" rel="noopener noreferrer" class="social-icon-btn facebook" aria-label="Facebook" title="Follow Aurevia Coffee Institute on Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/254725446295" target="_blank" rel="noopener noreferrer" class="social-icon-btn whatsapp" aria-label="WhatsApp" title="Chat with Admissions on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://maps.app.goo.gl/Tb2RyAD3gx83Hr3aA" target="_blank" rel="noopener noreferrer" class="social-icon-btn maps" aria-label="Google Maps" title="Find Purvi House, Westlands"><i class="fas fa-location-dot"></i></a>
+                        <a href="https://www.instagram.com/aureviacoffeeinstitute?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-handle-chip"><i class="fab fa-instagram" style="color:#e6683c;"></i> @aureviacoffeeinstitute</a>
+                    </div>
                 </div>
                 <div class="footer-col">
-                    <h4>Categories</h4>
+                    <h4>Academy</h4>
                     <ul class="footer-links">
-                        <li><a href="#">Brewing Tips</a></li>
-                        <li><a href="#">Roasting Science</a></li>
-                        <li><a href="#">Industry News</a></li>
-                        <li><a href="#">Student Stories</a></li>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">Our Faculty</a></li>
+                        <li><a href="courses.html">Certifications</a></li>
+                        <li><a href="blog.html">Brew Journal</a></li>
+                        <li><a href="shop.html">Roastery Shop</a></li>
+                        <li><a href="contact.html">Enroll Now</a></li>
                     </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Campus &amp; Direct</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://maps.app.goo.gl/Tb2RyAD3gx83Hr3aA" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-marker-alt"></i> Purvi House, Westlands, Nairobi</a></li>
+                        <li><a href="tel:+254725446295"><i class="fas fa-phone"></i> +254 725 446 295</a></li>
+                        <li><a href="mailto:info@nairobiinstituteofcoffee.co.ke"><i class="fas fa-envelope"></i> info@nairobiinstituteofcoffee.co.ke</a></li>
+                        <li><a href="https://wa.me/254725446295" target="_blank" rel="noopener noreferrer"><i class="far fa-clock"></i> Mon – Sat: 8:00 AM – 6:00 PM</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Roastery Dispatch</h4>
+                    <p class="footer-tagline" style="margin-bottom:0.5rem !important;">Cohort dates, brew recipes &amp; fresh microlot drops.</p>
+                    <form class="newsletter-form" id="footer-newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn-small">Subscribe</button>
+                    </form>
+                    <div class="footer-status-pill">
+                        <span class="status-dot"></span>
+                        <span>Upcoming Cohort Open &bull; 1-on-1 Lab</span>
+                    </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Aurevia Coffee Institute. Directed by Esther Ochieng. | <a href="https://wa.me/254745806488" target="_blank" rel="noopener noreferrer" class="developer-link">Designed & Engineered by Systems by Ronny</a></p>
+                <p>&copy; 2026 Aurevia Coffee Institute. Directed by Esther Ochieng.</p>
+                <p><a href="https://wa.me/254745806488" target="_blank" rel="noopener noreferrer" class="developer-link">Designed &amp; Engineered by Systems by Ronny</a></p>
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=1796410043382"></script>
     <script>
         let allBlogs = [];
         const blogGrid = document.getElementById('blog-grid-container');
@@ -155,16 +192,23 @@
 
             let html = '';
             blogs.forEach((post, index) => {
+                const rawStory = post.story_body || '';
+                const authorMatch = rawStory.match(/^\[AUTHOR:\s*([^\]]+)\]/i);
+                const authorName = authorMatch ? authorMatch[1].trim() : 'Esther Ochieng';
+                const cleanExcerpt = rawStory.replace(/^\[AUTHOR:\s*[^\]]+\]\s*/i, '').trim();
                 html += `
-                    <article class="blog-card reveal-up active" style="transition-delay: ${index * 0.1}s; background: var(--glass); border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-border);">
-                        <div style="height: 180px; overflow: hidden;">
+                    <article class="blog-card reveal-up active" style="transition-delay: ${index * 0.08}s; background: var(--glass); border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-border); display: flex; flex-direction: column;">
+                        <div style="height: 200px; overflow: hidden; position: relative;">
                             <img src="${post.cover_image}" alt="${post.headline}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
                         </div>
-                        <div style="padding: 1.4rem;">
-                            <span class="section-tag" style="font-size: 0.55rem;">${post.hub_tag}</span>
-                            <h3 style="margin: 0.7rem 0 0.5rem; font-size: 1rem; line-height: 1.4;">${post.headline}</h3>
-                            <p style="font-size: 0.78rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 1rem;">${post.story_body}</p>
-                            <a href="post.html?id=${post.id}" class="text-link" style="font-size: 0.75rem; letter-spacing: 2px;">READ STORY <i class="fas fa-arrow-right"></i></a>
+                        <div style="padding: 1.4rem; display: flex; flex-direction: column; flex: 1;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                                <span class="section-tag" style="font-size: 0.55rem; margin-bottom: 0;">${post.hub_tag}</span>
+                                <span style="font-size: 0.7rem; color: var(--text-muted);">By ${authorName}</span>
+                            </div>
+                            <h3 style="margin: 0.7rem 0 0.5rem; font-size: 1.05rem; line-height: 1.4;">${post.headline}</h3>
+                            <p style="font-size: 0.82rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 1.1rem; flex: 1;">${cleanExcerpt}</p>
+                            <a href="post.html?id=${post.id}" class="text-link" style="font-size: 0.75rem; letter-spacing: 2px; margin-top: auto;">READ STORY <i class="fas fa-arrow-right"></i></a>
                         </div>
                     </article>
                 `;
