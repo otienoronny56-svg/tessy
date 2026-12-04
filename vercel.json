@@ -1,0 +1,48 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.aureviacoffeeinstitute.co.ke"
+        }
+      ],
+      "destination": "https://aureviacoffeeinstitute.co.ke/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "nairobiinstituteofcoffee.co.ke"
+        }
+      ],
+      "destination": "https://aureviacoffeeinstitute.co.ke/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.nairobiinstituteofcoffee.co.ke"
+        }
+      ],
+      "destination": "https://aureviacoffeeinstitute.co.ke/$1",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  ]
+}
