@@ -948,9 +948,10 @@ img {
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
-    gap: 4rem;
+    grid-template-columns: 1.4fr 0.9fr 1.3fr 1.4fr;
+    gap: 3rem;
     margin-bottom: 4rem;
+    align-items: start;
 }
 
 .footer-col h4 {
@@ -966,6 +967,10 @@ img {
 .footer-links a {
     color: var(--text-muted);
     font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    word-break: break-word;
 }
 
 .footer-links a:hover {
@@ -1028,20 +1033,23 @@ img {
 
 .newsletter-form .btn-small {
     padding: 0.8rem 1.5rem;
-    background: var(--primary);
-    color: #fff;
+    background: var(--primary) !important;
+    color: #ffffff !important;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
     font-weight: 600;
 }
 
 .footer-bottom {
     padding-top: 2rem;
+    padding-right: 4.5rem;
     border-top: 1px solid var(--glass-border);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
     font-size: 0.8rem;
     color: var(--text-muted);
 }
